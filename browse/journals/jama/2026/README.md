@@ -2,13 +2,13 @@
 
 [查看其他年份](../README.md)
 
-- [12 月 · 1 篇](12.md)
+- [12 月 · 5 篇](12.md)
 - [11 月 · 8 篇](11.md)
 
 ## 本年最近发表
 
-- [What Happens When Medical AI Meets the Patient?](12.md#p-62b5dddd8d8655c6)
-- [Telehealth to Support Coordinated Spontaneous Awakening and Breathing Trials in Invasive Ventilation](11.md#p-ae5f559198c69b27)
-- [Telehealth to Support Coordinated Spontaneous Awakening and Breathing Trials in Invasive Ventilation](11.md#p-89c396bf1bcaf093)
+- [Long-Term Legacy of Statins for Primary Cardiovascular Disease Prevention in Men](12.md#p-2f79d86f98418206)
+- [Guidance for Author Use of AI in Medical Publication—Reply](12.md#p-fbb42da695a8de0c)
+- [Guidance for Author Use of AI in Medical Publication](12.md#p-c236f741a79d41fd)
 
 <!-- Generated from repository data by scripts/render.py. -->

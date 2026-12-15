@@ -195,8 +195,10 @@ def epmc_items(journal, start, end, request):
     # page set use two disjoint windows, keeping only fully checked results.
     try:
         records = list(_epmc_pages(journal, start, end, request))
-    except IncompletePageSet:
-        if start >= end:
+    except (IncompletePageSet, HTTPError) as error:
+        # Busy endpoints can keep returning 503/504 for the same large page.
+        # Smaller date windows still have to pass the regular completeness checks.
+        if start >= end or (isinstance(error, HTTPError) and error.code not in (503, 504)):
             raise
         middle = start + (end - start) // 2
         yield from epmc_items(journal, start, middle, request)

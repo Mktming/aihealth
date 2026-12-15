@@ -1016,7 +1016,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13856597"
   },
   {
     "doi": "10.2196/104088",
@@ -1070,7 +1070,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13856599"
   },
   {
     "doi": "10.2196/102485",
@@ -1455,6 +1455,33 @@
     "fulltext_url": ""
   },
   {
+    "doi": "10.1056/aira2600064",
+    "title": "A Meta-Research Review of Statistical Practices for Image-Reliant AI Tools Predicting Lung Cancer Outcomes",
+    "journal": "NEJM AI",
+    "journal_slug": "nejm_ai",
+    "date": "2026-11-25",
+    "year": 2026,
+    "authors": [
+      "Yiren Hou",
+      "Timothy Ward",
+      "Cheng-Han Yang",
+      "Sean McGrath",
+      "Ebony Jernigan",
+      "Giorgio Caturegli",
+      "Daniel Boffa",
+      "Bhramar Mukherjee"
+    ],
+    "url": "https://doi.org/10.1056/aira2600064",
+    "scope": "core_full",
+    "matched_terms": [
+      "AI"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref",
+    "date_source": "published-print",
+    "fulltext_url": ""
+  },
+  {
     "doi": "10.1056/aip2600957",
     "title": "Physical Limits to AI Substitution across Physician Specialties — Implications for the Physician Workforce",
     "journal": "NEJM AI",
@@ -1491,6 +1518,31 @@
     "url": "https://doi.org/10.1056/aip2600342",
     "scope": "core_full",
     "matched_terms": [],
+    "kind": "期刊条目",
+    "source": "Crossref",
+    "date_source": "published-print",
+    "fulltext_url": ""
+  },
+  {
+    "doi": "10.1056/aioa2600590",
+    "title": "Opportunistic Risk Assessment of Major Osteoporotic Fractures from Routine Chest Radiographs Using Deep Learning",
+    "journal": "NEJM AI",
+    "journal_slug": "nejm_ai",
+    "date": "2026-11-25",
+    "year": 2026,
+    "authors": [
+      "Yisak Kim",
+      "Chang Min Park",
+      "Hanbin Ko",
+      "Dongheon Lee",
+      "Jin Hwan Kim",
+      "Sung Hye Kong"
+    ],
+    "url": "https://doi.org/10.1056/aioa2600590",
+    "scope": "core_full",
+    "matched_terms": [
+      "deep learning"
+    ],
     "kind": "期刊条目",
     "source": "Crossref",
     "date_source": "published-print",
@@ -1681,7 +1733,7 @@
     "kind": "更正或补充",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13863467"
   },
   {
     "doi": "10.1038/s41586-026-11338-1",
@@ -1898,7 +1950,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13849038"
   },
   {
     "doi": "10.2196/91442",
@@ -2037,7 +2089,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13849037"
   },
   {
     "doi": "10.2196/107865",
@@ -2101,7 +2153,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13849034"
   },
   {
     "doi": "10.2196/101073",
@@ -2520,7 +2572,7 @@
     "kind": "期刊条目",
     "source": "Europe PMC",
     "date_source": "firstPublicationDate",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13845569"
   },
   {
     "doi": "10.2196/98253",
@@ -2543,7 +2595,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13845562"
   },
   {
     "doi": "10.2196/95400",
@@ -2573,7 +2625,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13845574"
   },
   {
     "doi": "10.2196/91297",
@@ -2601,7 +2653,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13845575"
   },
   {
     "doi": "10.2196/116270",
@@ -2647,7 +2699,7 @@
     "kind": "更正或补充",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13845566"
   },
   {
     "doi": "10.1287/mnsc.2024.08073",
@@ -3048,7 +3100,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13839265"
   },
   {
     "doi": "10.2196/114087",
@@ -3262,7 +3314,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13834829"
   },
   {
     "doi": "10.2196/112674",
@@ -3373,7 +3425,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13834838"
   },
   {
     "doi": "10.2196/101057",
@@ -3402,7 +3454,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13834841"
   },
   {
     "doi": "10.1056/aix2601439",
@@ -3706,7 +3758,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13843075"
   },
   {
     "doi": "10.1093/jamia/ocag185",
@@ -4512,58 +4564,6 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
-  },
-  {
-    "doi": "10.1056/aira2600064",
-    "title": "A Meta-Research Review of Statistical Practices for Image-Reliant AI Tools Predicting Lung Cancer Outcomes",
-    "journal": "NEJM AI",
-    "journal_slug": "nejm_ai",
-    "date": "2026-11-16",
-    "year": 2026,
-    "authors": [
-      "Yiren Hou",
-      "Timothy Ward",
-      "Cheng-Han Yang",
-      "Sean McGrath",
-      "Ebony Jernigan",
-      "Giorgio Caturegli",
-      "Daniel Boffa",
-      "Bhramar Mukherjee"
-    ],
-    "url": "https://doi.org/10.1056/aira2600064",
-    "scope": "core_full",
-    "matched_terms": [
-      "AI"
-    ],
-    "kind": "期刊条目",
-    "source": "Crossref + Europe PMC",
-    "date_source": "firstPublicationDate",
-    "fulltext_url": ""
-  },
-  {
-    "doi": "10.1056/aioa2600590",
-    "title": "Opportunistic Risk Assessment of Major Osteoporotic Fractures from Routine Chest Radiographs Using Deep Learning",
-    "journal": "NEJM AI",
-    "journal_slug": "nejm_ai",
-    "date": "2026-11-16",
-    "year": 2026,
-    "authors": [
-      "Yisak Kim",
-      "Chang Min Park",
-      "Hanbin Ko",
-      "Dongheon Lee",
-      "Jin Hwan Kim",
-      "Sung Hye Kong"
-    ],
-    "url": "https://doi.org/10.1056/aioa2600590",
-    "scope": "core_full",
-    "matched_terms": [
-      "deep learning"
-    ],
-    "kind": "期刊条目",
-    "source": "Crossref + Europe PMC",
-    "date_source": "firstPublicationDate",
     "fulltext_url": ""
   },
   {

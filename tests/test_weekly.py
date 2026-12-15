@@ -70,6 +70,17 @@ class WeeklyTest(unittest.TestCase):
         rows = list(watch.epmc_items(self.journal, start, end, request))
         self.assertEqual([r["id"] for r in rows], [str(start), str(end)])
 
+    def test_busy_europe_pmc_window_splits_but_failed_day_aborts(self):
+        start, end = dt.date(2026, 12, 1), dt.date(2026, 12, 2)
+        offline = watch.HTTPError("https://www.ebi.ac.uk/", 503, "Busy", {}, None)
+        self.addCleanup(offline.close)
+        empty_page = {"hitCount": 0, "resultList": {"result": []}}
+        request = mock.Mock(side_effect=[offline, empty_page, empty_page])
+        self.assertEqual(list(watch.epmc_items(self.journal, start, end, request)), [])
+        self.assertEqual(request.call_count, 3)
+        with self.assertRaises(watch.HTTPError):
+            list(watch.epmc_items(self.journal, start, start, mock.Mock(side_effect=offline)))
+
     def test_fulltext_needs_matching_article_and_readable_html(self):
         item={"pmcid":"PMC1234","inEPMC":"Y","isOpenAccess":"Y","title":"AI for clinical visits",
               "fullTextUrlList":{"fullTextUrl":[{"site":"Europe_PMC","availabilityCode":"OA","documentStyle":"html","url":"https://europepmc.org/articles/PMC1234"}]}}

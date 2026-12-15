@@ -2,13 +2,13 @@
 
 [查看其他年份](../README.md)
 
-- [12 月 · 1 篇](12.md)
+- [12 月 · 5 篇](12.md)
 - [11 月 · 8 篇](11.md)
 
 ## 本年最近发表
 
-- [The SMARTi reporting framework: call for collaboration.](12.md#p-88f1df42ec58ec54)
-- [Ambient digital scribes in health care: a scoping review and evaluation checklist.](11.md#p-ba4ec2d9f6575f08)
-- [Artificial intelligence literacy among health-care professionals: a systematic review of reported competency needs.](11.md#p-b28c3df8494a53bd)
+- [A delivery-orchestration layer for primary health care in low-income and middle-income countries.](12.md#p-3535d745eff7e6e1)
+- [Diagnostic accuracy of computer-aided detection-assisted reading versus clinician reading for polyp detection in colon capsule endoscopy (CESCAIL): a multicentre, paired, non-inferiority diagnostic accuracy study.](12.md#p-ae9c4f1a34bccf7d)
+- [Artificial intelligence-assisted multiparametric ultrasound versus MRI to detect prostate cancer (PCAVISION): a prospective, multicentre, paired, non-inferiority, diagnostic study in the Netherlands.](12.md#p-72334526e1eaf233)
 
 <!-- Generated from repository data by scripts/render.py. -->
