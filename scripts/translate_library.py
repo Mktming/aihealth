@@ -50,7 +50,8 @@ def model_path(cache):
     cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
         archive = Path(tmp) / 'download'
-        with urllib.request.urlopen(MODEL_URL, timeout=90) as response, archive.open('wb') as out:
+        request = urllib.request.Request(MODEL_URL, headers={'User-Agent': 'aihealth-research/1.0'})
+        with urllib.request.urlopen(request, timeout=90) as response, archive.open('wb') as out:
             shutil.copyfileobj(response, out)
         with archive.open('rb') as file:
             actual = hashlib.file_digest(file, 'sha256').hexdigest()
