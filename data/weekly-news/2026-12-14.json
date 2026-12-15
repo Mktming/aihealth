@@ -1,0 +1,45 @@
+{
+  "editorial": true,
+  "news": [
+    {
+      "date": "2026-12-09",
+      "region": "国内",
+      "source": "科技日报",
+      "url": "https://www.stdaily.com/web/gdxw/2026-12/09/content_626872.html",
+      "heading": "胸部影像 AI 已在全国 30 多家医院使用",
+      "body": "《科技日报》12 月 9 日报道，复旦大学附属中山医院牵头的医疗 AI 中试基地里，有一款能在同一次胸部影像检查中查找多种异常的工具。全国已有 30 多家医院使用，累计处理超过 250 万例。参与研发的放射科医生叶晓丹说，用上这套工具后，他们的阅片时间缩短了 33%。"
+    },
+    {
+      "date": "2026-12-08",
+      "region": "海外",
+      "source": "美国州医学委员会联合会（FSMB）",
+      "url": "https://www.fsmb.org/advocacy/news-releases/fsmb-workgroup-on-the-regulation-of-artificial-intelligence-in-the-practice-of-medicine-releases-draft-preliminary-recommendations-for-public-comment",
+      "heading": "AI 给患者续方，谁来负责？美国州医学委员会联合会征求意见",
+      "body": "美国州医学委员会联合会的工作组 12 月 8 日公布草案，建议使用这类 AI 的机构明确指定持证负责人，保存使用记录。患者应当知道是否有医生审核、出了问题可以联系谁。草案公开征求意见至 2027 年 2 月 3 日。"
+    },
+    {
+      "date": "2026-12-11",
+      "region": "国内",
+      "source": "北京积水潭医院（北京市卫健委发布）",
+      "url": "https://wjw.beijing.gov.cn/xwzx_20031/jcdt/202612/t20261211_4983489.html",
+      "heading": "北京积水潭医院用 AI 校对合同，单笔从 40 分钟减到约 10 分钟",
+      "body": "北京积水潭医院近日发布了两款给审计和财务人员用的 AI 工具。一款把采购预算、合同、验收和付款记录放在一起核对，再由审计人员判断可疑之处。据院方介绍，校对一笔合同的时间从 40 分钟降到约 10 分钟。另一款帮助会计核算科室成本，关键步骤由会计复核。"
+    },
+    {
+      "date": "2026-12-10",
+      "region": "海外",
+      "source": "Layer Health",
+      "url": "https://www.layerhealth.com/press-and-articles/penn-medicine-expands-with-layer-health",
+      "heading": "宾大医疗系统准备让 AI 帮更多科室填临床登记表",
+      "body": "今年上半年，宾大医疗系统在卒中和心衰登记项目中试用了一种工具。AI 从病历中找出填表要用的数据，把答案和依据交给工作人员，核对后再提交。合作方 Layer Health 于 12 月 10 日宣布，双方将把这套做法扩展到更多心脏病、外科和癌症登记项目。"
+    },
+    {
+      "date": "2026-12-14",
+      "region": "海外",
+      "source": "加州大学圣迭戈分校医疗系统",
+      "url": "https://health.ucsd.edu/news/press-releases/2026-12-14-uc-san-diego-health-leads-research-for-ai-in-heart-failure-treatment/",
+      "heading": "AI 给心衰患者提治疗建议，谁来逐条检查？",
+      "body": "加州大学圣迭戈分校医疗系统 12 月 14 日公布，团队获得最高 540 万美元的研究资助，将与哈佛医学院和 Anthropic 合作，把心衰诊疗指南整理成一套规则，用来逐条检查 AI 的治疗建议。按三年计划，第一年先验证建议是否安全、准确，第二年再让医生参与测试。"
+    }
+  ]
+}
