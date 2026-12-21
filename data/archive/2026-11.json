@@ -68,7 +68,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13870780"
   },
   {
     "doi": "10.2196/117348",
@@ -87,31 +87,6 @@
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
     "fulltext_url": "https://europepmc.org/articles/PMC13821007"
-  },
-  {
-    "doi": "10.2196/112238",
-    "title": "Guidelines for the prevention, identification and management of imposter participants in online research across the research ecosystem.",
-    "journal": "Journal of Medical Internet Research",
-    "journal_slug": "jmir",
-    "date": "2026-11-30",
-    "year": 2026,
-    "authors": [
-      "Fiona Giles",
-      "Mandy McKenzie",
-      "Matthew Lewis",
-      "Ruby Biezen",
-      "Jennifer McIntosh",
-      "Sandra Sursock",
-      "Laura Tarzia",
-      "Kelsey Hegarty"
-    ],
-    "url": "https://doi.org/10.2196/112238",
-    "scope": "core_full",
-    "matched_terms": [],
-    "kind": "期刊条目",
-    "source": "Europe PMC",
-    "date_source": "firstPublicationDate",
-    "fulltext_url": ""
   },
   {
     "doi": "10.2196/107712",
@@ -191,7 +166,7 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13870779"
   },
   {
     "doi": "10.1093/jamia/ocag203",
@@ -894,7 +869,7 @@
     "kind": "更正或补充",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
-    "fulltext_url": ""
+    "fulltext_url": "https://europepmc.org/articles/PMC13877476"
   },
   {
     "doi": "10.1016/j.landig.2026.101109",
@@ -3643,26 +3618,6 @@
     "fulltext_url": ""
   },
   {
-    "doi": "10.1001/jama.2026.16050",
-    "title": "Like Self-Driving Cars, Who or What Do We Actually Want Driving Health Care?",
-    "journal": "JAMA",
-    "journal_slug": "jama",
-    "date": "2026-11-19",
-    "year": 2026,
-    "authors": [
-      "Yulin Hswen"
-    ],
-    "url": "https://doi.org/10.1001/jama.2026.16050",
-    "scope": "related_filtered",
-    "matched_terms": [
-      "AI"
-    ],
-    "kind": "期刊条目",
-    "source": "Crossref",
-    "date_source": "published-online",
-    "fulltext_url": ""
-  },
-  {
     "doi": "10.2196/93506",
     "title": "Search Interest in Alleged COVID-19 Treatments During the Pandemic and the Impact of Mass News Media Coverage Based on Google Trends and Media Cloud Data: Retrospective Analysis",
     "journal": "Journal of Medical Internet Research",
@@ -3759,24 +3714,6 @@
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
     "fulltext_url": "https://europepmc.org/articles/PMC13843075"
-  },
-  {
-    "doi": "10.1093/jamia/ocag185",
-    "title": "Introducing Thomas Kannampallil, PhD, FACMI, FAMIA—JAMIA’s fifth Editor-in-Chief",
-    "journal": "Journal of the American Medical Informatics Association",
-    "journal_slug": "jamia",
-    "date": "2026-11-18",
-    "year": 2026,
-    "authors": [
-      "Suzanne Bakken"
-    ],
-    "url": "https://doi.org/10.1093/jamia/ocag185",
-    "scope": "core_full",
-    "matched_terms": [],
-    "kind": "期刊条目",
-    "source": "Crossref + Europe PMC",
-    "date_source": "published-online",
-    "fulltext_url": ""
   },
   {
     "doi": "10.1038/s41746-026-03479-4",

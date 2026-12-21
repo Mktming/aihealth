@@ -1,0 +1,44 @@
+{
+  "news": [
+    {
+      "date": "2026-12-18",
+      "region": "国内",
+      "source": "中国新闻网",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-18/10751020.shtml",
+      "heading": "青海首个医院智能体“青小毅”发布",
+      "body": "会上，青海大学附属医院发布医院智能体“青小毅”，是青海省首个正式落地的医院智能体。"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "海外",
+      "source": "Healthcare Dive",
+      "url": "https://www.healthcaredive.com/news/nurses-cant-be-an-afterthought-in-ai-development-execs-say/876712/",
+      "heading": "高管们表示，在人工智能开发中，护士不应被忽视",
+      "body": "为医生设计的 AI 工具并不总是适合护士的工作流程，反而增加了负担而非带来便利。"
+    },
+    {
+      "date": "2026-12-16",
+      "region": "海外",
+      "source": "STAT",
+      "url": "https://www.statnews.com/2026/12/16/epic-systems-lobbying-wisconsin-health-ai-sandbox/",
+      "heading": "How Epic 正在协助其所在州制定相关立法，以规范健康人工智能试点项目",
+      "body": "最近几周，Epic在威斯康星州塑造与其商业利益相一致的公共政策的能力得到了充分展现。"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "国内",
+      "source": "中国新闻网",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750521.shtml",
+      "heading": "《AI赋能银发健康价值研究报告》发布",
+      "body": "12月17日，中国老龄科学研究中心在北京发布《AI赋能银发健康价值研究报告》。"
+    },
+    {
+      "date": "2026-12-17",
+      "region": "海外",
+      "source": "Healthcare Dive",
+      "url": "https://www.healthcaredive.com/news/unitedhealth-restructures-pharmacy-division-amid-scrutiny/886133/",
+      "heading": "在严格监管下，联合健康重组了药房部门",
+      "body": "这一消息在周三繁忙的投资者日上被公布，该会议还包含了联合健康公司关于2027年的展望、会员流失预期以及其人工智能技术的相关讨论。"
+    }
+  ]
+}

@@ -4,6 +4,6 @@
 
 全刊跟踪
 
-- [2026 年 · 11 篇](2026/README.md)
+- [2026 年 · 12 篇](2026/README.md)
 
 <!-- Generated from repository data by scripts/render.py. -->
