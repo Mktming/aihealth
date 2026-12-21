@@ -1,0 +1,203 @@
+[
+  {
+    "doi": "10.1016/s2589-7500(24)00266-8",
+    "title": "Implementation of an automated deep learning-based quality assurance tool for vertebral body identification in radiotherapy planning",
+    "journal": "The Lancet Digital Health",
+    "journal_slug": "lancet_digital_health",
+    "date": "2024-12-24",
+    "year": 2024,
+    "authors": [
+      "Nico Sollmann"
+    ],
+    "url": "https://doi.org/10.1016/s2589-7500(24)00266-8",
+    "scope": "core_full",
+    "matched_terms": [
+      "deep learning"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref + PubMed",
+    "date_source": "openalex-publication",
+    "fulltext_url": "https://www.sciencedirect.com/science/article/pii/S2589750024002668"
+  },
+  {
+    "doi": "10.1016/s2589-7500(24)00246-2",
+    "title": "The potential of Generative Pre-trained Transformer 4 (GPT-4) to analyse medical notes in three different languages: a retrospective model-evaluation study",
+    "journal": "The Lancet Digital Health",
+    "journal_slug": "lancet_digital_health",
+    "date": "2024-12-24",
+    "year": 2024,
+    "authors": [
+      "Maria Clara Saad Menezes",
+      "Alexander F Hoffmann",
+      "Amelia L M Tan",
+      "Mariné Nalbandyan",
+      "Gilbert S Omenn",
+      "Diego R Mazzotti",
+      "Alejandro Hernández-Arango",
+      "Shyam Visweswaran",
+      "Shruthi Venkatesh",
+      "Kenneth D Mandl",
+      "Florence T Bourgeois",
+      "James W K Lee",
+      "Andrew Makmur",
+      "David A Hanauer",
+      "Michael G Semanik",
+      "Lauren T Kerivan",
+      "Terra Hill",
+      "Julian Forero",
+      "Carlos Restrepo",
+      "Matteo Vigna",
+      "Piero Ceriana",
+      "Noor Abu-el-rub",
+      "Paul Avillach",
+      "Riccardo Bellazzi",
+      "Thomas Callaci",
+      "Alba Gutiérrez-Sacristán",
+      "Alberto Malovini",
+      "Jomol P Mathew",
+      "Michele Morris",
+      "Venkatesh L Murthy",
+      "Tommaso M Buonocore",
+      "Enea Parimbelli",
+      "Lav P Patel",
+      "Carlos Sáez",
+      "Malarkodi Jebathilagam Samayamuthu",
+      "Jeffrey A Thompson",
+      "Valentina Tibollo",
+      "Zongqi Xia",
+      "Isaac S Kohane"
+    ],
+    "url": "https://doi.org/10.1016/s2589-7500(24)00246-2",
+    "scope": "core_full",
+    "matched_terms": [],
+    "kind": "期刊条目",
+    "source": "Crossref + PubMed",
+    "date_source": "openalex-publication",
+    "fulltext_url": "https://europepmc.org/articles/PMC12182955"
+  },
+  {
+    "doi": "10.1016/s2589-7500(24)00245-0",
+    "title": "Leveraging artificial intelligence for predicting spontaneous closure of perimembranous ventricular septal defect in children: a multicentre, retrospective study in China",
+    "journal": "The Lancet Digital Health",
+    "journal_slug": "lancet_digital_health",
+    "date": "2024-12-24",
+    "year": 2024,
+    "authors": [
+      "Jing Sun",
+      "Tienan Feng",
+      "Bo Wang",
+      "Fen Li",
+      "Bo Han",
+      "Maoping Chu",
+      "Fangqi Gong",
+      "Qijian Yi",
+      "Xin Zhou",
+      "Sun Chen",
+      "Xin Sun",
+      "Kun Sun"
+    ],
+    "url": "https://doi.org/10.1016/s2589-7500(24)00245-0",
+    "scope": "core_full",
+    "matched_terms": [
+      "artificial intelligence"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref + PubMed",
+    "date_source": "openalex-publication",
+    "fulltext_url": "https://www.sciencedirect.com/science/article/pii/S2589750024002450"
+  },
+  {
+    "doi": "10.1016/s2589-7500(24)00244-9",
+    "title": "Improving digital study designs: better metrics, systematic reporting, and an engineering mindset",
+    "journal": "The Lancet Digital Health",
+    "journal_slug": "lancet_digital_health",
+    "date": "2024-12-24",
+    "year": 2024,
+    "authors": [
+      "Viktor von Wyl"
+    ],
+    "url": "https://doi.org/10.1016/s2589-7500(24)00244-9",
+    "scope": "core_full",
+    "matched_terms": [],
+    "kind": "期刊条目",
+    "source": "Crossref + PubMed",
+    "date_source": "openalex-publication",
+    "fulltext_url": "https://www.sciencedirect.com/science/article/pii/S2589750024002449"
+  },
+  {
+    "doi": "10.1016/s2589-7500(24)00243-7",
+    "title": "A prospectively deployed deep learning-enabled automated quality assurance tool for oncological palliative spine radiation therapy",
+    "journal": "The Lancet Digital Health",
+    "journal_slug": "lancet_digital_health",
+    "date": "2024-12-24",
+    "year": 2024,
+    "authors": [
+      "Christopher E Kehayias",
+      "Dennis Bontempi",
+      "Sarah Quirk",
+      "Scott Friesen",
+      "Jeremy Bredfeldt",
+      "Tara Kosak",
+      "Meghan Kearney",
+      "Roy Tishler",
+      "Itai Pashtan",
+      "Mai Anh Huynh",
+      "Hugo J W L Aerts",
+      "Raymond H Mak",
+      "Christian V Guthier"
+    ],
+    "url": "https://doi.org/10.1016/s2589-7500(24)00243-7",
+    "scope": "core_full",
+    "matched_terms": [
+      "deep learning"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref + PubMed",
+    "date_source": "openalex-publication",
+    "fulltext_url": "https://www.sciencedirect.com/science/article/pii/S2589750024002437"
+  },
+  {
+    "doi": "10.1016/s2589-7500(24)00219-x",
+    "title": "Identification of key factors related to digital health observational study adherence and retention by data-driven approaches: an exploratory secondary analysis of two prospective longitudinal studies",
+    "journal": "The Lancet Digital Health",
+    "journal_slug": "lancet_digital_health",
+    "date": "2024-12-24",
+    "year": 2024,
+    "authors": [
+      "Peter J Cho",
+      "Iredia M Olaye",
+      "Md Mobashir Hasan Shandhi",
+      "Eric J Daza",
+      "Luca Foschini",
+      "Jessilyn P Dunn"
+    ],
+    "url": "https://doi.org/10.1016/s2589-7500(24)00219-x",
+    "scope": "core_full",
+    "matched_terms": [
+      "digital health"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref + PubMed",
+    "date_source": "openalex-publication",
+    "fulltext_url": "https://europepmc.org/articles/PMC11725373"
+  },
+  {
+    "doi": "10.1016/j.landig.2024.12.002",
+    "title": "Generative Pre-trained Transformer 4 (GPT-4) in clinical settings",
+    "journal": "The Lancet Digital Health",
+    "journal_slug": "lancet_digital_health",
+    "date": "2024-12-24",
+    "year": 2024,
+    "authors": [
+      "Valentina Bellini",
+      "Elena Giovanna Bignami"
+    ],
+    "url": "https://doi.org/10.1016/j.landig.2024.12.002",
+    "scope": "core_full",
+    "matched_terms": [],
+    "kind": "期刊条目",
+    "source": "Crossref + PubMed",
+    "date_source": "openalex-publication",
+    "fulltext_url": "https://www.sciencedirect.com/science/article/pii/S2589750024002693"
+  }
+]

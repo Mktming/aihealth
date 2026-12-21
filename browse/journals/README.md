@@ -8,7 +8,7 @@
 |---|---|---:|---|
 | [Journal of Medical Internet Research](jmir/README.md) | 全刊跟踪 | 234 | [2026](jmir/2026/README.md) |
 | [npj Digital Medicine](npj_digital_medicine/README.md) | 全刊跟踪 | 180 | [2026](npj_digital_medicine/2026/README.md) |
-| [The Lancet Digital Health](lancet_digital_health/README.md) | 全刊跟踪 | 21 | [2026](lancet_digital_health/2026/README.md) |
+| [The Lancet Digital Health](lancet_digital_health/README.md) | 全刊跟踪 | 277 | [2026](lancet_digital_health/2026/README.md) |
 | [Journal of the American Medical Informatics Association](jamia/README.md) | 全刊跟踪 | 47 | [2026](jamia/2026/README.md) |
 | [NEJM AI](nejm_ai/README.md) | 全刊跟踪 | 12 | [2026](nejm_ai/2026/README.md) |
 | [Nature Medicine](nature_medicine/README.md) | 按医疗与数字技术相关性筛选 | 33 | [2026](nature_medicine/2026/README.md) |
@@ -23,7 +23,7 @@
 | [Journal of Consumer Research](jcr/README.md) | 按医疗与数字技术相关性筛选 | 0 | — |
 | [Journal of Marketing Research](jmr/README.md) | 按医疗与数字技术相关性筛选 | 0 | — |
 | [Journal of Marketing](jm/README.md) | 按医疗与数字技术相关性筛选 | 0 | — |
-| [The Lancet](lancet/README.md) | 按医疗与数字技术相关性筛选 | 5 | [2026](lancet/2026/README.md) |
+| [The Lancet](lancet/README.md) | 全刊跟踪 | 2977 | [2026](lancet/2026/README.md) |
 | [The BMJ](bmj/README.md) | 按医疗与数字技术相关性筛选 | 13 | [2026](bmj/2026/README.md) |
 | [Science](science/README.md) | 按医疗与数字技术相关性筛选 | 6 | [2026](science/2026/README.md) |
 | [JAMA Network Open](jama_network_open/README.md) | 按医疗与数字技术相关性筛选 | 51 | [2026](jama_network_open/2026/README.md) |

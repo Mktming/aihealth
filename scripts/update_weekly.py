@@ -359,8 +359,15 @@ def run(root, as_of, request=fetch):
                              source_records=len(raw)+extra.get("europe_pmc_additions",0), crossref_records=len(raw),
                              retained=counts.get("retained",0)+extra.get("europe_pmc_additions",0), screening=counts, **extra))
         print(journal["slug"], coverage[-1]["source_records"], "records,",coverage[-1]["retained"],"retained",flush=True)
-    for paper in fresh.values():
-        paper.setdefault("fulltext_url", "")
+    for doi, paper in fresh.items():
+        previous_record = archive.get(doi, {})
+        # A later MED import may infer the first day of an issue month and
+        # reformat the title. Keep the verified record and its translation.
+        if (previous_record.get("date_source") in {"pubmed-electronic", "publisher-online"}
+                and paper["date_source"] == "firstPublicationDate"):
+            fresh[doi] = {**previous_record, "fulltext_url": paper.get("fulltext_url") or previous_record.get("fulltext_url", "")}
+        else:
+            paper["fulltext_url"] = paper.get("fulltext_url") or previous_record.get("fulltext_url", "")
     archive.update(fresh)
     snapshot_path = data/"weeks"/(as_of.isoformat()+".json")
     old_snapshot = read_json(snapshot_path,{})
@@ -368,7 +375,7 @@ def run(root, as_of, request=fetch):
     candidates = ({doi for doi in fresh if doi not in old_ids} | prior_backfill) if previous and (previous["as_of"]!=as_of.isoformat() or len(list((data/"weeks").glob("*.json"))) > 1) else set()
     report = dict(as_of=as_of.isoformat(), window_start=start.isoformat(), window_end=as_of.isoformat(),
                   lookback_days=(as_of-earliest).days+1, source=source_description(coverage),coverage=coverage,
-                  papers=sorted_papers(p for p in fresh.values() if p["date"] >= start.isoformat()),
+                  papers=sorted_papers(p for p in fresh.values() if start.isoformat() <= p["date"] <= as_of.isoformat()),
                   backfill=sorted_papers(archive[d] for d in candidates
                                          if d in archive and archive[d]["date"] < start.isoformat()))
     # A first publication date may move the last entry out of its issue month.

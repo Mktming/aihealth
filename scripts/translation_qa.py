@@ -23,7 +23,9 @@ WRITTEN = {'zero':0,'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':
 WRITTEN_SCALE = re.compile(r'\b('+'|'.join(WRITTEN)+r') (?=(?:thousand|million|billion|trillion)\b)')
 MONTHS={name:i+1 for i,name in enumerate(('january','february','march','april','may','june',
                                            'july','august','september','october','november','december'))}
-DATED_MONTH=re.compile(r'\b('+'|'.join(MONTHS)+r')\s+(?=\(?\d{1,4}\b)')
+# Journal abstracts often use "Nov 30" or "Dec. 1". Only treat abbreviations as dates before a number.
+DATE_NAMES={**MONTHS, **{name[:3]:number for name,number in MONTHS.items()}, 'sept':9}
+DATED_MONTH=re.compile(r'\b('+'|'.join(DATE_NAMES)+r')\.?\s+(?=\(?\d{1,4}\b)')
 COMPOUND_COUNT=re.compile(r'\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](one|two|three|four|five|six|seven|eight|nine)\b')
 HUNDREDS=re.compile(r'\b(one|two|three|four|five|six|seven|eight|nine) hundred(?: (?:and )?(\d{1,2}|'+'|'.join(WRITTEN)+r'))?\b')
 DECADES=re.compile(r'\b(\d+|'+'|'.join(WRITTEN)+r') decades?\b')
@@ -35,7 +37,7 @@ SMALL = {0:'零',1:'一',2:'二两',3:'三',4:'四',5:'五',6:'六',7:'七',8:'�
 
 def numeric_text(text):
     text = unicodedata.normalize('NFKC', text).lower()
-    text = re.sub(r'(?<=\d)[·．](?=\d)', '.', text).replace('−','-').replace('–','-')
+    text = re.sub(r'(?<=\d)[·⸱．](?=\d)', '.', text).replace('−','-').replace('–','-')
     text = re.sub(r'\b0\s+\.\s+(?=\d)','0.',text)
     text = COMPOUND_COUNT.sub(lambda m:str(WRITTEN[m.group(1)]+WRITTEN[m.group(2)]),text)
     def hundred(match):
@@ -46,7 +48,7 @@ def numeric_text(text):
     text=re.sub(r'([一二两三四五六七八九]|\d+)\s*个十年',
                 lambda m:str((int(m.group(1)) if m.group(1).isdigit() else ZH_DIGITS[m.group(1)])*10)+'年',text)
     text = WRITTEN_SCALE.sub(lambda m:str(WRITTEN[m.group(1)])+' ',text)
-    text = DATED_MONTH.sub(lambda m:str(MONTHS[m.group(1)])+'月 ',text)
+    text = DATED_MONTH.sub(lambda m:str(DATE_NAMES[m.group(1)])+'月 ',text)
     def zh_unit(match):
         chars=match.group(1)
         total=0

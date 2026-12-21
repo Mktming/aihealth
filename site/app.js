@@ -31,10 +31,14 @@
   const years = db.facets?.years || [...new Set(db.papers.map(p => (p.date || "").slice(0,4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
   const weekRange = db.weekStart + " 至 " + db.weekEnd;
   const end = db.asOf;
-  const past = new Date(end + "T00:00:00Z");
-  past.setUTCFullYear(past.getUTCFullYear() - 1);
-  past.setUTCDate(past.getUTCDate() + 1);
-  const start = past.toISOString().slice(0, 10);
+  function periodStart(yearsAgo) {
+    const past = new Date(end + "T00:00:00Z");
+    past.setUTCDate(past.getUTCDate() + 1);
+    past.setUTCFullYear(past.getUTCFullYear() - yearsAgo);
+    return past.toISOString().slice(0, 10);
+  }
+  const start = periodStart(1);
+  const twoYearStart = periodStart(2);
   const blank = {q:"", period:"", month:"", journal:"", topic:"", access:"", sort:"recommended", page:1, group:""};
   let state = {...blank, view:"search"};
   const search = LibrarySearch.create(db.searchTerms, db.journalAliases, db.groups);
@@ -96,7 +100,7 @@
       if (p.has(key)) state[key] = p.get(key);
     }
     if (!["recommended","new","cited"].includes(state.sort)) state.sort = blank.sort;
-    if (!["","year","older",...years].includes(state.period)) state.period = "";
+    if (!["","year","twoYears","older",...years].includes(state.period)) state.period = "";
     if (!["","text","pdf","szu","doi"].includes(state.access)) state.access = "";
     if (!groupNames.has(state.group)) state.group = "";
     if (!annualView() || !annualMonths.includes(state.month)) state.month = "";
@@ -143,6 +147,10 @@
       if (state.topic && state.topic !== p.topic) continue;
       if (years.includes(state.period)) {
         if (pubDate(p).slice(0,4) !== state.period) continue;
+      } else if (state.period === "twoYears") {
+        // Keep current issue-month records searchable without inventing a day.
+        const date = pubDate(p);
+        if (!date || date < twoYearStart || date > end) continue;
       } else if (state.period && dateBucket(pubDate(p)) !== state.period) continue;
       if (state.month && !pubDate(p).startsWith(state.month)) continue;
       if (state.access === "text" && !hasText(p) || state.access === "pdf" && !p.pdf || state.access === "doi" && hasText(p)) continue;
@@ -220,7 +228,7 @@
     const topics = [...new Set(db.topics.filter(Boolean))];
     const dateSelect = annualView()
       ? categoryButton("month","发表月份",[["","全部月份"],...annualMonths.map(m=>[m,m])])
-      : categoryButton("period","发表时间",[["","不限时间"],["year","近一年"],["older","一年以前"],...years.map(year=>[year,year+" 年"])]);
+      : categoryButton("period","发表时间",[["","不限时间"],["year","近一年"],["twoYears","近两年"],["older","一年以前"],...years.map(year=>[year,year+" 年"])]);
     const controls = [
       dateSelect,
       categoryButton("journal","期刊",[["","全部期刊"],...journals.map(t=>[t,t])]),
@@ -230,7 +238,7 @@
     categoryMenu.replaceChildren(...controls);
     const chips = $("active-filters");
     chips.replaceChildren();
-    const descriptions = {q:state.q,period:state.period==="year"?"近一年":state.period==="older"?"一年以前":state.period+" 年",month:state.month,journal:state.journal,topic:state.topic,access:{text:"有公开全文",pdf:"站内 PDF",szu:"深大订阅全文",doi:"待查公开全文"}[state.access]};
+    const descriptions = {q:state.q,period:state.period==="year"?"近一年":state.period==="twoYears"?"近两年":state.period==="older"?"一年以前":state.period+" 年",month:state.month,journal:state.journal,topic:state.topic,access:{text:"有公开全文",pdf:"站内 PDF",szu:"深大订阅全文",doi:"待查公开全文"}[state.access]};
     for (const [key,label] of Object.entries(descriptions)) {
       if (!state[key]) continue;
       const el = button(label+" ×","filter-chip",()=>go({[key]:""}));
@@ -238,7 +246,10 @@
       chips.append(el);
     }
     if (chips.children.length > 1) chips.append(button("清除筛选","reset-link",()=>go({...blank})));
-    if (state.period === "year") chips.append(node("span","range-note",start.replaceAll("-",".")+" – "+end.replaceAll("-",".")));
+    if (state.period === "year" || state.period === "twoYears") {
+      const from = state.period === "year" ? start : twoYearStart;
+      chips.append(node("span","range-note",from.replaceAll("-",".")+" – "+end.replaceAll("-",".")));
+    }
   }
   function authorsLine(p, limit=4) {
     const people = p.authors || [];
@@ -550,7 +561,7 @@
     }
     const coverage = $("annual-coverage");
     if (state.group === "lancet") {
-      coverage.textContent = "《柳叶刀·数字健康》全刊跟踪，其他期刊收录 AI 与数字健康相关文献。";
+      coverage.textContent = "《柳叶刀》主刊和《柳叶刀·数字健康》自 2024 年 12 月 22 日起全刊收录，其他期刊收录 AI 与数字健康相关文献。";
       const all = node("a", "", "查看全系列文献");
       all.href = "#q=" + encodeURIComponent(groupNames.get("lancet"));
       coverage.append(" ", all);
@@ -590,13 +601,17 @@
     }
     if (!rows.length) empty(list,"没有找到这本期刊","试试中英文刊名或缩写，或清除分组筛选。","显示全部期刊",()=>go({view:"journals"},true));
   }
-  function weeklyFeature(digest) {
+  function weeklyFeature(digest, focus = false) {
     const {feature, papers, news} = digest;
     const sources = new Map([...papers.map(entry => [entry.id,entry]), ...news.map(entry => [entry.url,entry])]);
     const numbers = new Map();
     const article = node("article","observation-story weekly-feature");
     const title = node("h2","story-headline",feature.headline);
-    title.id = "weekly-headline";
+    title.id = focus ? "focus-headline" : "weekly-headline";
+    if (focus) {
+      article.classList.add("weekly-focus");
+      article.append(node("p","story-kicker","专题回看"));
+    }
     article.setAttribute("aria-labelledby",title.id);
     article.append(title);
     for (const text of feature.lead) article.append(node("p","story-lead",text));
@@ -604,7 +619,11 @@
     for (const section of feature.sections) {
       article.append(node("h3","story-subhead",section.heading));
       const sectionPaper = byID.get(section.paper);
-      if (sectionPaper) article.append(node("p","story-byline",authorsLine(sectionPaper)));
+      if (sectionPaper) {
+        const byline = node("p","story-byline",authorsLine(sectionPaper));
+        if (focus) byline.append(" · ", link("阅读原文",doiURL(sectionPaper)));
+        article.append(byline);
+      }
       for (const paragraph of section.paragraphs) {
         const p = node("p","story-paragraph");
         if (paragraph.label) p.append(node("strong","",paragraph.label),"　");
@@ -628,7 +647,9 @@
       }
     }
     const details = node("details","story-sources");
-    details.append(node("summary","","本期来源 · "+papers.length+" 篇论文，"+news.length+" 条新闻"));
+    const label = focus ? "专题来源 · "+papers.length+" 篇论文"
+                        : "本期来源 · "+papers.length+" 篇论文，"+news.length+" 条新闻";
+    details.append(node("summary","",label));
     const list = node("ol","story-source-list");
     for (const key of numbers.keys()) {
       const entry = sources.get(key);
@@ -657,6 +678,7 @@
     list.replaceChildren();
     if (issue?.reviewed && issue.digest?.feature) {
       period.textContent = issue.weekStart + " 至 " + issue.weekEnd;
+      if (issue.focus) list.append(weeklyFeature(issue.focus, true));
       list.append(weeklyFeature(issue.digest));
     } else {
       period.textContent = "";

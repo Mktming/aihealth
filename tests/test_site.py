@@ -46,7 +46,8 @@ class PublicSiteTest(unittest.TestCase):
                    'journal':'Medicine'} for i in range(13)]
         recent[-1].update(annual=True, annualDate='2008-03-24', journal='Archive only')
         data = {'papers':selected + recent, 'weeklyIds':['c11', 'r10'],
-                'weeklyObservation':{'digest':{'papers':[{'id':'r11'}]}}}
+                'weeklyObservation':{'digest':{'papers':[{'id':'r11'}]},
+                                     'focus':{'papers':[{'id':'r12'}]}}}
 
         preview = build_site.initial_catalog(data, 'data.js?v=abc')
         self.assertEqual(preview['paperCount'], 25)
@@ -59,7 +60,7 @@ class PublicSiteTest(unittest.TestCase):
         self.assertEqual([i for i in preview['coldOrderIds'] if i in data['weeklyIds']], ['r10','c11'])
         self.assertEqual([p['id'] for p in preview['papers']],
                          ['c0','c1','c2','c3','c4','c5','c6','c10','c11',
-                          'r0','r1','r2','r3','r4','r5','r6','r7','r10','r11'])
+                          'r0','r1','r2','r3','r4','r5','r6','r7','r10','r11','r12'])
         self.assertCountEqual(preview['coldOrderIds'], [p['id'] for p in preview['papers']])
 
     def test_reading_guide_follows_the_reviewed_version_and_language(self):

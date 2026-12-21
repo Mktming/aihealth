@@ -8,7 +8,7 @@ const LibrarySearch = (() => {
   const aliasKey = name => clean(name).replace(/(\p{Script=Han}) +(?=\p{Script=Han})/gu, "$1");
   const connectors = new Set(["的", "与", "與", "和", "及", "对", "對", "中的", "关于", "關於", "对于", "對於"]);
   const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("zh-CN",{granularity:"word"}) : null;
-  const acronyms = new Set("ai genai llm llms nlp ehr ehrs emr emrs rct rcts rag vr ar".split(" "));
+  const acronyms = new Set("ai amie genai llm llms nlp ehr ehrs emr emrs rct rcts rag vr ar".split(" "));
 
   function create(vocabulary, journalNames, groups = []) {
     const aliases = new Map();
@@ -64,7 +64,7 @@ const LibrarySearch = (() => {
       const terms = [];
       const emit = label => {
         const forms = aliases.get(label);
-        terms.push({label, forms:forms || [label], literal:!forms});
+        terms.push({label, forms:forms || [label], literal:!forms && !acronyms.has(label)});
       };
       const title = journalByAlias.get(aliasKey(input));
       const explicitJournal = input.trim().startsWith("《");

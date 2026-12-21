@@ -63,6 +63,19 @@ class WeeklyObservationTest(unittest.TestCase):
             self.assertEqual((public['weekStart'],public['weekEnd']),('2026-12-08','2026-12-14'))
             self.assertEqual(public['digest']['feature']['headline'],current['as_of'])
 
+            # Retrospective papers can be opened separately, but cannot displace the five new papers.
+            copy['focus'] = {'headline':'两次问诊', 'lead':['上次与这次。'], 'sections':[
+                {'paper':key, 'heading':'研究', 'paragraphs':[{'text':'对照', 'sources':[key]}]}
+                for key in ('10/a','10/b')]}
+            papers.update({'10/a':{'id':'early'}, '10/b':{'id':'late'}})
+            write('weekly-observations',current['as_of'],copy)
+            updated = latest_reviewed_observation(root,current,papers)
+            self.assertEqual(updated['digest'],public['digest'])
+            self.assertEqual([p['id'] for p in updated['focus']['papers']], ['early','late'])
+            self.assertEqual(updated['focus']['feature']['sections'][0]['paper'],'early')
+            del papers['10/b']
+            self.assertEqual(latest_reviewed_observation(root,current,papers),public)
+
     def test_feature_resolves_selected_sources_and_rejects_incomplete_or_stale_references(self):
         url = 'https://example.org/News/Event'
         week = {'10/x':{'id':'first'}, '10/y':{'id':'second'}}

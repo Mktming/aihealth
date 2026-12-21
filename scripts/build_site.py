@@ -323,7 +323,8 @@ def initial_catalog(data, full_url):
     included.update(data['weeklyIds'])
     # A new catalog can still display the previous week's reviewed feature.
     issue = data['weeklyObservation'] or {}
-    included.update(p['id'] for p in issue.get('digest', {}).get('papers', []))
+    for section in ('digest', 'focus'):
+        included.update(p['id'] for p in issue.get(section, {}).get('papers', []))
     # Keep each preview record's relative order even if earlier non-weekly
     # records from either pool were omitted.
     cold_order_ids = []

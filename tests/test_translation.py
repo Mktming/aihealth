@@ -30,6 +30,14 @@ class TranslationTests(unittest.TestCase):
         self.assertFalse(check_numbers('In volumes 108455, 172.','在 108455，172 卷中。'))
         self.assertFalse(check_numbers('β = − 0 . 39','β=−0.39'))
 
+    def test_medical_journal_decimal_separators(self):
+        self.assertFalse(check_numbers('p<0⸱0001 and p=0·0002', 'p<0.0001 和 p=0.0002'))
+        self.assertTrue(check_numbers('p<0⸱0001', 'p>0.0001'))
+
+    def test_abbreviated_months_are_not_extra_numbers(self):
+        self.assertFalse(check_numbers('From Nov 4 to Dec. 5, 2025.', '2025 年 11 月 4 日至 12 月 5 日。'))
+        self.assertTrue(check_numbers('From Nov 4, 2025.', '2025 年 12 月 4 日起。'))
+
     def test_title_hash_and_retries(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); folder=root/'data/translations'

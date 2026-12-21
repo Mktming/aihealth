@@ -234,7 +234,7 @@ def build(root):
     core_count = sum(j['mode']=='core_full' for j in journals)
     lancet_count = sum(j.get('family') == 'lancet' for j in journals)
     lancet_link = (f'[柳叶刀系列](https://mktming.github.io/aihealth/#view=journals&group=lancet)包含《柳叶刀》主刊及旗下期刊，共 {lancet_count} 本。'
-                   '《柳叶刀·数字健康》全刊跟踪，其他刊筛选 AI 和数字健康相关文献。'
+                   '《柳叶刀》主刊与《柳叶刀·数字健康》从 2024 年 12 月 22 日起全刊跟踪，其他刊筛选 AI 和数字健康相关文献。'
                    '只有刊期月份的记录可在全库检索，确认发表日后再按周归期。'
                    '可在文献检索中输入「柳叶刀系列」，也可以按中英文刊名查找单刊。' if lancet_count else '')
     note_rows = [r for r in curated if r.get('note')]
@@ -250,7 +250,7 @@ def build(root):
                '默认的「猜你喜欢」参考当前浏览器「我的清单」里的论文。切换到「最新发表」可按发表日期浏览，切换到「最多引用」可查看 Crossref 的被引次数。每周更新会复查全库有 DOI 的论文。',
                *annual_links,
                weekly_feature,
-               f'每周一北京时间 08:17 计划追踪 {len(journals)} 本期刊。{core_count} 本数字医疗专业刊收录窗口内的期刊条目，另外 {len(journals)-core_count} 本按主题筛选。定时任务可能由 GitHub 延后运行。',
+               f'每周一北京时间 08:17 计划追踪 {len(journals)} 本期刊。其中 {core_count} 本全刊收录，另外 {len(journals)-core_count} 本按主题筛选。定时任务可能由 GitHub 延后运行。',
                lancet_link,
                local_link('按期刊与发表年份浏览',home,journal_directory)+'　·　'+local_link(f'按研究专题阅读 {len(curated)} 篇精选',home,topic_directory)+'　·　'+local_link('库内原版 PDF 与授权',home,'papers/README.md'),
                '## 组会精读',notes,

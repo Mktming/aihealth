@@ -162,6 +162,21 @@ def digest_feature(feature, week, digest):
     return {'headline':feature['headline'], 'lead':feature['lead'], 'sections':sections}
 
 
+def focus_feature(feature, catalog):
+    """Build a separately sourced reading of earlier work, outside the week's five new papers."""
+    selected = {}
+    for section in feature['sections']:
+        key = section['paper'].strip().casefold()
+        if key not in catalog or key in selected:
+            return None
+        selected[key] = {'id': catalog[key]['id'], 'heading': section['heading']}
+    if not selected:
+        return None
+    digest = {'papers': list(selected.values()), 'news': []}
+    story = digest_feature(feature, selected, digest)
+    return digest | {'feature': story} if story else None
+
+
 def weekly_observation(root, current, papers, *, reviewed_only=False):
     keys = [row['doi'].strip().casefold() for row in current['papers']]
     week = {key: papers[key] for key in keys}
@@ -208,6 +223,10 @@ def weekly_observation(root, current, papers, *, reviewed_only=False):
         feature = digest_feature(edition['feature'], week, digest)
         if feature:
             digest['feature'] = feature
+    if isinstance(edition, dict) and edition.get('focus'):
+        focus = focus_feature(edition['focus'], papers)
+        if focus:
+            issue['focus'] = focus
     if reviewed_only:
         return issue | {'reviewed':True, 'digest':digest} if 'feature' in digest else None
     return issue | {'mode':'editorial' if used else 'automatic', 'items':[], 'story':None,

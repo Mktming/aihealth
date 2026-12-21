@@ -135,6 +135,9 @@ main { flex: 1; }
   --ink: #000; --soft: #000; --blue: #000; --blue-hover: #000; --green: #000;
 }
 #observations-period { font-size: .85rem; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.weekly-focus { padding-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.story-kicker { margin: 0 0 .5rem; font-size: .85rem; }
+.weekly-focus .story-byline a { white-space: nowrap; text-decoration: underline; text-underline-offset: .15em; }
 .weekly-picks { margin-top: 1.65rem; }
 .weekly-picks h2 { font: 650 clamp(1.4rem, 3vw, 1.8rem)/1.35 var(--sans); }
 .digest-list { padding-left: 1.6rem; margin: .35rem 0 0; }

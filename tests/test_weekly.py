@@ -44,7 +44,13 @@ class WeeklyTest(unittest.TestCase):
         self.assertGreaterEqual(len(family), 30)
         self.assertEqual(len({j["slug"] for j in journals}), len(journals))
         self.assertEqual(len({j["title"] for j in journals}), len(journals))
-        self.assertEqual([j["slug"] for j in family if j["mode"] == "core_full"], ["lancet_digital_health"])
+        self.assertEqual({j["slug"] for j in family if j["mode"] == "core_full"},
+                         {"lancet", "lancet_digital_health"})
+        for journal in (j for j in family if j["mode"] == "core_full"):
+            item = {**self.rows[1], "title": ["Correspondence on primary care"], "ISSN": journal["issns"]}
+            record, reason = watch.normalize(item, journal, dt.date(2026, 12, 1), dt.date(2026, 12, 7))
+            self.assertEqual(reason, "retained")
+            self.assertEqual(record["scope"], "core_full")
         self.assertTrue({"The Lancet", "eBioMedicine", "eClinicalMedicine"} <= {j["title"] for j in family})
         self.assertGreaterEqual(sum(j["title"].startswith("The Lancet Regional Health") for j in family), 6)
         seen = set()
@@ -83,6 +89,23 @@ class WeeklyTest(unittest.TestCase):
         self.update("2026-12-09")
         self.assertEqual(watch.read_json(dec, None), [])
         self.assertEqual([p["date"] for p in watch.read_json(nov, [])], ["2026-11-30"])
+
+    def test_archive_keeps_verified_online_date_and_link_after_med_import(self):
+        journal = {**self.journal, "slug":"lancet", "mode":"core_full", "family":"lancet"}
+        watch.write_json(self.root/"config/journals.json",[journal])
+        row, _ = watch.normalize(self.rows[0],journal,dt.date(2026,11,1),dt.date(2026,12,7))
+        row.update(date_source="pubmed-electronic",fulltext_url="https://example.org/full")
+        watch.write_json(self.root/"data/archive/2026-12.json",[row])
+        self.rows = []
+        med = {"source":"MED","id":"1","journalInfo":{"journal":{"issn":"1234-8888"}},
+               "doi":row["doi"],"title":row["title"]+".","firstPublicationDate":"2026-12-01"}
+        def request(url):
+            if "europepmc" in url:
+                return {"hitCount":1,"resultList":{"result":[med]}}
+            return self.request(url)
+        with redirect_stdout(io.StringIO()):
+            issue = watch.run(self.root,dt.date(2026,12,8),request)
+        self.assertEqual(issue["papers"],[row])
 
     def test_week_and_late_backfill(self):
         self.rows[0]["published-print"]={"date-parts":[[2027,1,1]]}

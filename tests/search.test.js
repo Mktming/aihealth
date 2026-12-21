@@ -12,6 +12,12 @@ const search = librarySearch.create(
 );
 const matches = (query, paper) => search.score(paper, search.parse(query)) >= 0;
 
+test("AMIE matches the diagnostic system without including author names like Jamie", () => {
+  assert.ok(matches("AMIE",{abstractEn:"We tested AMIE."}));
+  assert.ok(matches("amie",{abstractKeywordsZh:["AMIE","对话式诊断"]}));
+  assert.ok(!matches("AMIE",{authors:["Jamie Chen"]}));
+});
+
 const family = {id:"lancet", label:"柳叶刀系列",
   journals:["The Lancet", "eBioMedicine", "The Lancet Digital Health"]};
 const directory = librarySearch.create([], {
