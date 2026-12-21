@@ -1,44 +1,45 @@
 {
+  "editorial": true,
   "news": [
     {
       "date": "2026-12-18",
       "region": "国内",
       "source": "中国新闻网",
       "url": "https://www.chinanews.com.cn/sh/2026/12-18/10751020.shtml",
-      "heading": "青海首个医院智能体“青小毅”发布",
-      "body": "会上，青海大学附属医院发布医院智能体“青小毅”，是青海省首个正式落地的医院智能体。"
+      "heading": "青海大学附属医院发布“青小毅”，患者看诊前能先说病情",
+      "body": "12 月 18 日，青海大学附属医院发布 AI 就医助手“青小毅”。见医生前，患者可以先回答预问诊问题，系统会把病情小结发给接诊医生。患者也可以直接问“挂哪个科”“怎么缴费”，找到对应的办理入口。"
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-15",
       "region": "海外",
-      "source": "Healthcare Dive",
-      "url": "https://www.healthcaredive.com/news/nurses-cant-be-an-afterthought-in-ai-development-execs-say/876712/",
-      "heading": "高管们表示，在人工智能开发中，护士不应被忽视",
-      "body": "为医生设计的 AI 工具并不总是适合护士的工作流程，反而增加了负担而非带来便利。"
-    },
-    {
-      "date": "2026-12-16",
-      "region": "海外",
-      "source": "STAT",
-      "url": "https://www.statnews.com/2026/12/16/epic-systems-lobbying-wisconsin-health-ai-sandbox/",
-      "heading": "How Epic 正在协助其所在州制定相关立法，以规范健康人工智能试点项目",
-      "body": "最近几周，Epic在威斯康星州塑造与其商业利益相一致的公共政策的能力得到了充分展现。"
+      "source": "美国食品药品监督管理局（FDA）",
+      "url": "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older",
+      "heading": "美国 FDA 批准首款多癌种筛查血检 Galleri",
+      "body": "12 月 15 日，美国 FDA 批准处方血检 Galleri，用于年满 50 岁、尚未因疑似癌症接受诊断评估或获转诊的成年人。这项检测用机器学习分析血液中游离 DNA 的甲基化模式，查找癌症信号，并预测信号可能来自哪个器官或组织。在 PATHFINDER 2 研究的 12 个月观察期内，它检出了 35% 的癌症病例。检测结果为阴性仍不能排除癌症，这项检测也不能替代常规筛查。"
     },
     {
       "date": "2026-12-17",
       "region": "国内",
       "source": "中国新闻网",
       "url": "https://www.chinanews.com.cn/sh/2026/12-17/10750521.shtml",
-      "heading": "《AI赋能银发健康价值研究报告》发布",
-      "body": "12月17日，中国老龄科学研究中心在北京发布《AI赋能银发健康价值研究报告》。"
+      "heading": "哪些人较少使用健康 AI？中国老龄科学研究中心公布调查结果",
+      "body": "12 月 17 日，中国老龄科学研究中心在北京发布《AI赋能银发健康价值研究报告》。调查比较了不同年龄段人群对健康 AI 软件的了解和使用情况，银发组也包括 55 至 59 岁的人。调查发现，独居、年龄较大的受访者使用健康 AI 相对较少。"
+    },
+    {
+      "date": "2026-12-15",
+      "region": "海外",
+      "source": "DEXIS（美通社）",
+      "url": "https://www.prnewswire.com/news-releases/dexis-receives-fda-510k-clearance-for-expanded-ai-capability-in-dtx-studio-302967051.html",
+      "heading": "牙科全景片上的牙齿编号和修复体，AI 可以帮忙标出来",
+      "body": "12 月 15 日，牙科影像公司 DEXIS 宣布，DTX Studio 的全景片 AI 分析功能已获得美国 FDA 510(k) 许可。它能给牙齿编号，标出下颌神经等解剖结构，还能识别已有的牙科修复体，方便医生对着片子向患者解释。公司预计在 2027 年初更新 DTX Studio Clinic 时推出这项功能。"
     },
     {
       "date": "2026-12-17",
       "region": "海外",
       "source": "Healthcare Dive",
       "url": "https://www.healthcaredive.com/news/unitedhealth-restructures-pharmacy-division-amid-scrutiny/886133/",
-      "heading": "在严格监管下，联合健康重组了药房部门",
-      "body": "这一消息在周三繁忙的投资者日上被公布，该会议还包含了联合健康公司关于2027年的展望、会员流失预期以及其人工智能技术的相关讨论。"
+      "heading": "联合健康集团计划两年在 AI 上投入 36 亿美元",
+      "body": "联合健康集团在 12 月 16 日的投资者日披露，计划在 2026 年和 2027 年合计投入 36 亿美元，用 AI 核对医疗费用支付是否准确、处理客服来电和行政事务。集团财务负责人预计，这些投入将在 2028 年及以后带来 80 亿美元回报。"
     }
   ]
 }
