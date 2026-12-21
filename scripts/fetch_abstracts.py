@@ -73,10 +73,11 @@ class PlainText(HTMLParser):
     def handle_data(self, text):
         self.chunks.append(text)
     def handle_endtag(self,tag):
-        if tag.split(':')[-1] in {'p','title','sec','div','h2','h3','li','br'}:
+        if tag.split(':')[-1] in {'p','title','sec','div','h2','h3','h4','li','br'}:
             self.chunks.append(' ')
     def handle_starttag(self,tag,attrs):
-        if tag.split(':')[-1] == 'br': self.chunks.append(' ')
+        # Europe PMC uses adjacent h4 sections in structured Lancet abstracts.
+        if tag.split(':')[-1] in {'br','h2','h3','h4'}: self.chunks.append(' ')
 
 
 def plain(text):

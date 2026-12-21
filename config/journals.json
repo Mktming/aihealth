@@ -21,7 +21,8 @@
     "issns": [
       "2589-7500"
     ],
-    "mode": "core_full"
+    "mode": "core_full",
+    "family": "lancet"
   },
   {
     "slug": "jamia",
@@ -153,7 +154,8 @@
       "1474-547X",
       "0140-6736"
     ],
-    "mode": "related_filtered"
+    "mode": "related_filtered",
+    "family": "lancet"
   },
   {
     "slug": "bmj",
@@ -180,5 +182,268 @@
       "2574-3805"
     ],
     "mode": "related_filtered"
+  },
+  {
+    "slug": "lancet_child_adolescent_health",
+    "title": "The Lancet Child & Adolescent Health",
+    "issns": [
+      "2352-4642",
+      "2352-4650"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_diabetes_endocrinology",
+    "title": "The Lancet Diabetes & Endocrinology",
+    "issns": [
+      "2213-8587",
+      "2213-8595"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_gastroenterology_hepatology",
+    "title": "The Lancet Gastroenterology & Hepatology",
+    "issns": [
+      "2468-1253",
+      "2468-1156"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_global_health",
+    "title": "The Lancet Global Health",
+    "issns": [
+      "2214-109X",
+      "2572-116X"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_haematology",
+    "title": "The Lancet Haematology",
+    "issns": [
+      "2352-3026",
+      "2451-9960"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_healthy_longevity",
+    "title": "The Lancet Healthy Longevity",
+    "issns": [
+      "2666-7568"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_hiv",
+    "title": "The Lancet HIV",
+    "issns": [
+      "2352-3018",
+      "2405-4704"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_infectious_diseases",
+    "title": "The Lancet Infectious Diseases",
+    "issns": [
+      "1473-3099",
+      "1474-4457"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_medical_imaging_theranostics",
+    "title": "The Lancet Medical Imaging & Theranostics",
+    "issns": [
+      "3117-4523"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_microbe",
+    "title": "The Lancet Microbe",
+    "issns": [
+      "2666-5247"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_neurology",
+    "title": "The Lancet Neurology",
+    "issns": [
+      "1474-4422",
+      "1474-4465"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_obstetrics_gynaecology_womens_health",
+    "title": "The Lancet Obstetrics, Gynaecology, & Women's Health",
+    "issns": [
+      "3050-5038"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_oncology",
+    "title": "The Lancet Oncology",
+    "issns": [
+      "1470-2045",
+      "1474-5488"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_planetary_health",
+    "title": "The Lancet Planetary Health",
+    "issns": [
+      "2542-5196"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_primary_care",
+    "title": "The Lancet Primary Care",
+    "issns": [
+      "3050-5143"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_psychiatry",
+    "title": "The Lancet Psychiatry",
+    "issns": [
+      "2215-0366",
+      "2215-0374"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_public_health",
+    "title": "The Lancet Public Health",
+    "issns": [
+      "2468-2667"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_regional_health_africa",
+    "title": "The Lancet Regional Health – Africa",
+    "issns": [
+      "3050-5011"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_regional_health_americas",
+    "title": "The Lancet Regional Health – Americas",
+    "issns": [
+      "2667-193X"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_regional_health_eastern_mediterranean",
+    "title": "The Lancet Regional Health – Eastern Mediterranean",
+    "issns": [
+      "3050-5054"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_regional_health_europe",
+    "title": "The Lancet Regional Health – Europe",
+    "issns": [
+      "2666-7762"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_regional_health_southeast_asia",
+    "title": "The Lancet Regional Health – Southeast Asia",
+    "issns": [
+      "2772-3682"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_regional_health_western_pacific",
+    "title": "The Lancet Regional Health – Western Pacific",
+    "issns": [
+      "2666-6065"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_respiratory_medicine",
+    "title": "The Lancet Respiratory Medicine",
+    "issns": [
+      "2213-2600",
+      "2213-2619"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_rheumatology",
+    "title": "The Lancet Rheumatology",
+    "issns": [
+      "2665-9913"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "lancet_surgery_anaesthesiology",
+    "title": "The Lancet Surgery & Anaesthesiology",
+    "issns": [
+      "3117-7778"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "ebiomedicine",
+    "title": "eBioMedicine",
+    "issns": [
+      "2352-3964"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
+  },
+  {
+    "slug": "eclinicalmedicine",
+    "title": "eClinicalMedicine",
+    "issns": [
+      "2589-5370"
+    ],
+    "mode": "related_filtered",
+    "family": "lancet"
   }
 ]

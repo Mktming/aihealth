@@ -11,6 +11,34 @@ import build_site
 
 
 class PublicSiteTest(unittest.TestCase):
+    def test_lancet_directory_includes_empty_weekly_titles_without_changing_annual_groups(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            config = root / 'config'
+            config.mkdir()
+            (root / 'data').mkdir()
+            advisor = [{'id':'utd24','label':'UTD24','journals':['MIS Quarterly']}]
+            (config / 'advisor-journals.json').write_text(json.dumps(advisor))
+            (config / 'journals.json').write_text(json.dumps([
+                {'slug':'lancet_oncology','title':'The Lancet Oncology','family':'lancet'},
+                {'slug':'misq','title':'MIS Quarterly'},
+                {'slug':'ebiomedicine','title':'eBioMedicine','family':'lancet'},
+                {'slug':'lancet','title':'The Lancet','family':'lancet'},
+                {'slug':'lancet_digital_health','title':'The Lancet Digital Health','family':'lancet'},
+            ]))
+            (config / 'search-terms.json').write_text('[]')
+            (config / 'journal-search-aliases.json').write_text('{}')
+            (root / 'data/reading.json').write_text('[]')
+            (root / 'data/current.json').write_text(json.dumps({
+                'as_of':'2026-12-14', 'window_start':'2026-12-08', 'window_end':'2026-12-14', 'papers':[]}))
+            full = build_site.catalog(root)
+            for db in (full, build_site.initial_catalog(full, 'data.js')):
+                self.assertEqual(db['groups'], advisor + [{'id':'lancet','label':'柳叶刀系列','journals':[
+                    'The Lancet','eBioMedicine','The Lancet Digital Health','The Lancet Oncology']}])
+                self.assertIsNone(db['annual'])
+                self.assertEqual(db['weeklyIds'], [])
+                self.assertEqual((db['weekStart'],db['weekEnd']), ('2026-12-08','2026-12-14'))
+
     def test_initial_catalog_preserves_cold_order_sources_and_full_library_facets(self):
         selected = [{'id':f'c{i}', 'source':'精选', 'date':'2019', 'journal':'Medicine',
                      'note':'guide' if i in (3, 10) else ''} for i in range(12)]

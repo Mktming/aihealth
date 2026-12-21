@@ -11,6 +11,10 @@ from repec_abstracts import read_feed
 
 
 class SourceMetadataTest(unittest.TestCase):
+    def test_lancet_abstract_section_spacing(self):
+        fragment = '<h4>Background</h4>First sentence.<h4>Methods</h4>Second sentence.'
+        self.assertEqual(abstracts.plain(fragment), 'Background First sentence. Methods Second sentence.')
+
     def test_version_licence_and_translation(self):
         def rights(name, version='vor', start='2020-01-01'):
             return abstracts.crossref_license({'license':[{

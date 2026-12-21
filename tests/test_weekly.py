@@ -37,6 +37,53 @@ class WeeklyTest(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             return watch.run(self.root,dt.date.fromisoformat(date),self.request)
 
+    def test_lancet_family_watchlist(self):
+        journals = watch.read_json(watch.ROOT / "config/journals.json", [])
+        family = [j for j in journals if j.get("family") == "lancet"]
+        aliases = watch.read_json(watch.ROOT / "config/journal-search-aliases.json", {})
+        self.assertGreaterEqual(len(family), 30)
+        self.assertEqual(len({j["slug"] for j in journals}), len(journals))
+        self.assertEqual(len({j["title"] for j in journals}), len(journals))
+        self.assertEqual([j["slug"] for j in family if j["mode"] == "core_full"], ["lancet_digital_health"])
+        self.assertTrue({"The Lancet", "eBioMedicine", "eClinicalMedicine"} <= {j["title"] for j in family})
+        self.assertGreaterEqual(sum(j["title"].startswith("The Lancet Regional Health") for j in family), 6)
+        seen = set()
+        for j in family:
+            self.assertNotIn(j["slug"], watch.MANAGEMENT)
+            self.assertTrue(aliases[j["title"]])
+            self.assertTrue(j["issns"])
+            for issn in j["issns"]:
+                self.assertNotIn(issn, seen)
+                seen.add(issn)
+                self.assertRegex(issn, r"^\d{4}-\d{3}[0-9X]$")
+                digits = [int(c) if c != "X" else 10 for c in issn.replace("-", "")]
+                self.assertEqual(sum(n * w for n, w in zip(digits, range(8, 0, -1))) % 11, 0, issn)
+
+    def test_lancet_month_is_archive_only_and_never_replaces_exact_date(self):
+        j = {**self.journal, "family": "lancet", "slug": "lancet_oncology"}
+        watch.write_json(self.root/"config/journals.json", [j])
+        self.rows = [{"DOI": "10.1234/ai", "title": ["Clinical AI in oncology"],
+                      "published-print": {"date-parts": [[2026, 12]]}, "ISSN": j["issns"]}]
+        dec = self.root/"data/archive/2026-12.json"
+        nov = self.root/"data/archive/2026-11.json"
+        report = self.update("2026-12-02")
+        self.assertEqual(report["papers"] + report["backfill"], [])
+        self.assertEqual(watch.read_json(dec, [])[0]["date"], "2026-12")
+        self.assertEqual(report["coverage"][0]["archive_only"], 1)
+        item = {"source": "MED", "id": "1", "journalInfo": {"journal": {"issn": "1234-8888"}},
+                "doi": "10.1234/ai", "title": "Clinical AI in oncology", "firstPublicationDate": "2026-11-30"}
+        def both(url):
+            if "europepmc" in url:
+                return {"hitCount": 1, "resultList": {"result": [item]}}
+            return self.request(url)
+        with redirect_stdout(io.StringIO()):
+            report = watch.run(self.root, dt.date(2026,12,2), both)
+        self.assertEqual([p["date"] for p in report["papers"]], ["2026-11-30"])
+        self.assertEqual(watch.read_json(dec, None), [])
+        self.update("2026-12-09")
+        self.assertEqual(watch.read_json(dec, None), [])
+        self.assertEqual([p["date"] for p in watch.read_json(nov, [])], ["2026-11-30"])
+
     def test_week_and_late_backfill(self):
         self.rows[0]["published-print"]={"date-parts":[[2027,1,1]]}
         current = self.update("2026-12-02")
@@ -110,6 +157,7 @@ class WeeklyTest(unittest.TestCase):
             return self.request(url)
         with redirect_stdout(io.StringIO()):
             report=watch.run(self.root,dt.date(2026,12,2),sources)
+        self.assertEqual(report["source"], "Crossref (1 journals) + Europe PMC (1 medical/science/technical journals)")
         self.assertEqual(len(report["papers"]),4)
         self.assertEqual(report["coverage"][0]["europe_pmc_additions"],1)
         self.assertEqual(next(p for p in report["papers"] if p["doi"]==entry["doi"])["source"],"Crossref + Europe PMC")

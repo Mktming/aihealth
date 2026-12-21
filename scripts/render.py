@@ -218,8 +218,9 @@ def build(root):
                     entries.append(f'- {md(row["date"])} · {paper_link(rec,page,row["title"])} · '+external_links(rec,page))
                 parts.append('\n'.join(entries))
         source = snap['source'].replace('Crossref + Europe PMC (core journals)', 'Crossref，核心刊另核 Europe PMC')
-        if source == 'Crossref (21 journals) + Europe PMC (15 medical/science/technical journals)':
-            source = 'Crossref（21 刊）及 Europe PMC（其中 15 本医学、科学和技术刊）'
+        counts = re.fullmatch(r'Crossref \((\d+) journals\) \+ Europe PMC \((\d+) medical/science/technical journals\)', source)
+        if counts:
+            source = f'Crossref（{counts[1]} 刊）及 Europe PMC（其中 {counts[2]} 本医学、科学和技术刊）'
         parts.append(f'数据来自 {md(source)}。按发表日期归期，优先使用在线发表日，同一 DOI 在本期只计一次。综合与管理刊的条目为关键词初筛候选，相关性待组员核对。')
         write(page,parts)
     write(weekly_directory,['# 新文周报',local_link('首页',weekly_directory,home),
@@ -231,20 +232,26 @@ def build(root):
         latest_page = weekly_directory.parent / (current['as_of'] + '.md')
         weekly_feature = f'**{local_link("阅读最新一期",home,latest_page)}**　{current["window_start"]} 至 {current["window_end"]} · {len(current["papers"])} 条新文　{weekly_feature}'
     core_count = sum(j['mode']=='core_full' for j in journals)
+    lancet_count = sum(j.get('family') == 'lancet' for j in journals)
+    lancet_link = (f'[柳叶刀系列](https://mktming.github.io/aihealth/#view=journals&group=lancet)包含《柳叶刀》主刊及旗下期刊，共 {lancet_count} 本。'
+                   '《柳叶刀·数字健康》全刊跟踪，其他刊筛选 AI 和数字健康相关文献。'
+                   '只有刊期月份的记录可在全库检索，确认发表日后再按周归期。'
+                   '可在文献检索中输入「柳叶刀系列」，也可以按中英文刊名查找单刊。' if lancet_count else '')
     note_rows = [r for r in curated if r.get('note')]
     notes = '\n'.join('- '+local_link(r['label'],home,r['note']) for r in note_rows[:5])
     annual_manifests = sorted((root/'data/advisor-year').glob('????-??-??/manifest.json'))
     annual_links = []
     if annual_manifests:
         manifest = read(annual_manifests[-1])
-        annual_links.append(f"期刊目录收录 {manifest['start']} 至 {manifest['end']} 的 {manifest['total']:,} 条记录　·　[待查全文清单](https://mktming.github.io/aihealth/#view=missing)")
-    write(home,['# AI 与智慧医疗文献库',
+        annual_links.append(f"原有年度目录收录 {manifest['start']} 至 {manifest['end']} 的 {manifest['total']:,} 条记录　·　[待查全文清单](https://mktming.github.io/aihealth/#view=missing)")
+    write(home,['# AI 健康文献库',
                '**[打开文献库网站](https://mktming.github.io/aihealth/)**　·　[本周新文](https://mktming.github.io/aihealth/#view=weekly)　·　[本周观察](https://mktming.github.io/aihealth/#view=observations)　·　[期刊目录](https://mktming.github.io/aihealth/#view=journals)',
                '首次打开网站默认显示英文。点页面顶部的「中文」可切换论文题名与摘要，作者、刊名和日期沿用原文。中英文模式都支持用中文检索。部分摘要需在论文详情中从来源读取，并在本机翻译。',
                '默认的「猜你喜欢」参考当前浏览器「我的清单」里的论文。切换到「最新发表」可按发表日期浏览，切换到「最多引用」可查看 Crossref 的被引次数。每周更新会复查全库有 DOI 的论文。',
                *annual_links,
                weekly_feature,
                f'每周一北京时间 08:17 计划追踪 {len(journals)} 本期刊。{core_count} 本数字医疗专业刊收录窗口内的期刊条目，另外 {len(journals)-core_count} 本按主题筛选。定时任务可能由 GitHub 延后运行。',
+               lancet_link,
                local_link('按期刊与发表年份浏览',home,journal_directory)+'　·　'+local_link(f'按研究专题阅读 {len(curated)} 篇精选',home,topic_directory)+'　·　'+local_link('库内原版 PDF 与授权',home,'papers/README.md'),
                '## 组会精读',notes,
                local_link('推荐论文或登记组会',home,'docs/reading-guide.md')+'　·　'+local_link('精读笔记模板',home,'docs/reading-template.md')])

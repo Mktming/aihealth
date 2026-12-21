@@ -473,6 +473,31 @@
     "fulltext_url": ""
   },
   {
+    "doi": "10.1016/j.ebiom.2026.106583",
+    "title": "Integrative multiomic analysis of tumour and adjacent liver tissue to predict early hepatocellular carcinoma recurrence.",
+    "journal": "eBioMedicine",
+    "journal_slug": "ebiomedicine",
+    "date": "2026-11-30",
+    "year": 2026,
+    "authors": [
+      "Mariano A Molina",
+      "Robin Zenlander",
+      "Stefan Gilg",
+      "Hugh Salter",
+      "Per Stål",
+      "Daniel W Hagey"
+    ],
+    "url": "https://doi.org/10.1016/j.ebiom.2026.106583",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "machine learning"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13845544"
+  },
+  {
     "doi": "10.1001/jamanetworkopen.2026.47599",
     "title": "Generative AI Chatbot Use for Mental Health Support, Symptoms, and Help-Seeking in Young Adults",
     "journal": "JAMA Network Open",
@@ -1243,6 +1268,26 @@
     "kind": "期刊条目",
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
+    "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/s1470-2045(26)00661-3",
+    "title": "UK AI breast cancer screening trial.",
+    "journal": "The Lancet Oncology",
+    "journal_slug": "lancet_oncology",
+    "date": "2026-11-26",
+    "year": 2026,
+    "authors": [
+      "Tony Kirby"
+    ],
+    "url": "https://doi.org/10.1016/s1470-2045(26)00661-3",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "AI"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
     "fulltext_url": ""
   },
   {
@@ -2387,6 +2432,66 @@
     "source": "Europe PMC",
     "date_source": "firstPublicationDate",
     "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/j.lana.2026.101706",
+    "title": "Long COVID burden attributable to preexisting comorbidity: a retrospective cohort study.",
+    "journal": "The Lancet Regional Health – Americas",
+    "journal_slug": "lancet_regional_health_americas",
+    "date": "2026-11-24",
+    "year": 2026,
+    "authors": [
+      "Kehinde Olawale Ogunyemi",
+      "Bingnan Li",
+      "Zhetao Chen",
+      "Jialing Liu",
+      "Yewen Chen",
+      "Fangzhi Luo",
+      "Yang Ge",
+      "Yuan Ke",
+      "Leonardo Martinez",
+      "Zhuo Adam Chen",
+      "Suhang Song",
+      "Tiffany Walker",
+      "Xianyan Chen",
+      "Ye Shen",
+      "National Clinical Cohort Collaborative (N3C)"
+    ],
+    "url": "https://doi.org/10.1016/j.lana.2026.101706",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "electronic health record"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/j.eclinm.2026.104346",
+    "title": "Development and external validation of an interpretable machine learning score for early sepsis identification in the emergency department: a multicentre retrospective cohort study.",
+    "journal": "eClinicalMedicine",
+    "journal_slug": "eclinicalmedicine",
+    "date": "2026-11-24",
+    "year": 2026,
+    "authors": [
+      "Yanwei Jin",
+      "Xiaodong Huang",
+      "Yinzhao Wang",
+      "David A Wacker",
+      "Michael A Puskarich",
+      "Feng Xie"
+    ],
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104346",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "electronic health records",
+      "machine learning"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13835007"
   },
   {
     "doi": "10.1001/jamanetworkopen.2026.45934",
@@ -3844,6 +3949,103 @@
     "fulltext_url": ""
   },
   {
+    "doi": "10.1016/j.eclinm.2026.104339",
+    "title": "Cardiometabolic health trajectories from birth to old age based on multi-decadal series of biochemistry and anthropometry: an epidemiological multi-cohort study.",
+    "journal": "eClinicalMedicine",
+    "journal_slug": "eclinicalmedicine",
+    "date": "2026-11-18",
+    "year": 2026,
+    "authors": [
+      "Ville-Petteri Mäkinen",
+      "Mika Kähönen",
+      "Terho Lehtimäki",
+      "Nina Hutri",
+      "Tapani Rönnemaa",
+      "Jorma Viikari",
+      "Katja Pahkala",
+      "Suvi Rovio",
+      "Harri Niinikoski",
+      "Juha Mykkänen",
+      "Olli Raitakari",
+      "Mika Ala-Korpela"
+    ],
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104339",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "machine learning"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13813941"
+  },
+  {
+    "doi": "10.1016/j.eclinm.2026.104308",
+    "title": "Multidomain cognitive training for brain and cardiovascular health in hypertension with mild cognitive impairment (DELIGHT): a multicentre, double-blind, randomised, active-controlled, clinical trial.",
+    "journal": "eClinicalMedicine",
+    "journal_slug": "eclinicalmedicine",
+    "date": "2026-11-18",
+    "year": 2026,
+    "authors": [
+      "Yu Kong",
+      "Qianhui Guo",
+      "Xiaoxia Liu",
+      "Shijun Xia",
+      "Tingyan Xu",
+      "Yibang Cheng",
+      "Meiqi Zhao",
+      "Changyuan Liu",
+      "Yi Chen",
+      "Danyang Wang",
+      "Yuewen Sun",
+      "Longjun Cai",
+      "Wei Zhao",
+      "Wei Zhao",
+      "Hongmei Guo",
+      "Yan Lu",
+      "Ling Han",
+      "Xiaoping Chen",
+      "Jianjun Mu",
+      "Jianzeng Dong",
+      "Ji-Guang Wang",
+      "Changsheng Ma"
+    ],
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104308",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "digital therapeutic"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13813950"
+  },
+  {
+    "doi": "10.1016/j.ebiom.2026.106522",
+    "title": "Early feedback elicitation and downstream participation behaviours: a retrospective observational analysis of study completion and disengagement.",
+    "journal": "eBioMedicine",
+    "journal_slug": "ebiomedicine",
+    "date": "2026-11-18",
+    "year": 2026,
+    "authors": [
+      "Janna Ter Meer",
+      "Ting-Yang Hung",
+      "Jacqueline K Kueper",
+      "Giorgio Quer",
+      "Julia Moore Vogel"
+    ],
+    "url": "https://doi.org/10.1016/j.ebiom.2026.106522",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "artificial intelligence",
+      "AI"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13814068"
+  },
+  {
     "doi": "10.1001/jamanetworkopen.2026.44843",
     "title": "Sleep-Wake Cycle Profiles and Incident Dementia and Cognitive Decline in Older Adults",
     "journal": "JAMA Network Open",
@@ -4143,6 +4345,26 @@
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
     "fulltext_url": "https://europepmc.org/articles/PMC13778229"
+  },
+  {
+    "doi": "10.1016/j.langlo.2026.104088",
+    "title": "The changing burden of disease in Türkiye, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023.",
+    "journal": "The Lancet Global Health",
+    "journal_slug": "lancet_global_health",
+    "date": "2026-11-17",
+    "year": 2026,
+    "authors": [
+      "GBD 2023 Türkiye Collaborators"
+    ],
+    "url": "https://doi.org/10.1016/j.langlo.2026.104088",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "digital health"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": ""
   },
   {
     "doi": "10.1016/j.landig.2026.101044",
@@ -4675,6 +4897,36 @@
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
     "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/j.lanwpc.2026.102027",
+    "title": "Machine learning-based prediction of 30-, 60-, and 90-day postoperative mortality and major complications: an 11-year population-based cohort study in Hong Kong.",
+    "journal": "The Lancet Regional Health – Western Pacific",
+    "journal_slug": "lancet_regional_health_western_pacific",
+    "date": "2026-11-16",
+    "year": 2026,
+    "authors": [
+      "Yuchen Wei",
+      "Wenze Zhang",
+      "Guozhang Lin",
+      "Conglu Li",
+      "Thomas Yuen Tung Lam",
+      "Chi Tim Hung",
+      "Eman Leung",
+      "Eng Kiong Yeoh",
+      "Ka Chun Chong",
+      "Yue Sun Cheung",
+      "Paul Bo San Lai"
+    ],
+    "url": "https://doi.org/10.1016/j.lanwpc.2026.102027",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "machine learning"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13788783"
   },
   {
     "doi": "10.1038/s41746-026-03466-9",
@@ -5691,6 +5943,38 @@
     "fulltext_url": ""
   },
   {
+    "doi": "10.1016/j.langlo.2026.104090",
+    "title": "Geographical targeting of active case-finding for tuberculosis in Pakistan using artificial intelligence software (SPOT-TB): a pragmatic, stepped wedge, cluster-randomised control trial.",
+    "journal": "The Lancet Global Health",
+    "journal_slug": "lancet_global_health",
+    "date": "2026-11-12",
+    "year": 2026,
+    "authors": [
+      "Amna Mahfooz",
+      "Abdullah Latif",
+      "Syed Mohammad Asad Zaidi",
+      "Wasim Ahmed",
+      "Nainan Nawaz",
+      "Tahira Ezra Reza",
+      "Adeel Tahir",
+      "Fazal Ur Rehman",
+      "Shahid Naveed",
+      "Alina Shahid",
+      "Frhan Ali",
+      "Faran Emmanuel"
+    ],
+    "url": "https://doi.org/10.1016/j.langlo.2026.104090",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "artificial intelligence",
+      "AI"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": ""
+  },
+  {
     "doi": "10.1016/j.landig.2026.101059",
     "title": "Personalised mobile health coaching from early pregnancy to 12-months postpartum for females at risk of gestational diabetes (Bump2Baby and Me): a multicentre, randomised controlled trial.",
     "journal": "The Lancet Digital Health",
@@ -6255,6 +6539,65 @@
     "fulltext_url": ""
   },
   {
+    "doi": "10.1016/j.lanhl.2026.100913",
+    "title": "Physical activity, sedentary behaviour, and healthy ageing in older adults.",
+    "journal": "The Lancet Healthy Longevity",
+    "journal_slug": "lancet_healthy_longevity",
+    "date": "2026-11-10",
+    "year": 2026,
+    "authors": [
+      "Nicholas A Koemel",
+      "Pedro L Valenzuela",
+      "Cassandra D'Amore",
+      "Alejandra Jáuregui",
+      "Po-Wen Ku",
+      "Marla Beauchamp",
+      "Emmanuel Stamatakis",
+      "Matthew N Ahmadi"
+    ],
+    "url": "https://doi.org/10.1016/j.lanhl.2026.100913",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "wearable"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/j.eclinm.2026.104267",
+    "title": "Two-step deep learning for candidemia prediction using time-series electronic health record data from the USA: a model development and validation study.",
+    "journal": "eClinicalMedicine",
+    "journal_slug": "eclinicalmedicine",
+    "date": "2026-11-10",
+    "year": 2026,
+    "authors": [
+      "Hisato Yoshida",
+      "Max W Adelman",
+      "Laila Rasmy",
+      "Francis Ifiora",
+      "Ziqian Xie",
+      "María Alejandra Pérez",
+      "Francisco Guerra",
+      "Hitoshi Yoshimura",
+      "Stephen L Jones",
+      "Cesar A Arias",
+      "Degui Zhi",
+      "Masayuki Nigo"
+    ],
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104267",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "deep learning",
+      "electronic health record"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13771858"
+  },
+  {
     "doi": "10.1001/jamanetworkopen.2026.43802",
     "title": "Social Determinants of Health and Long-Term, Device-Based Sleep Health",
     "journal": "JAMA Network Open",
@@ -6554,6 +6897,28 @@
     "fulltext_url": ""
   },
   {
+    "doi": "10.1016/j.ebiom.2026.106540",
+    "title": "Senescence-targeted engineered CAR-T immunotherapy: advances, challenges and perspectives for engineered senolytic immunotherapy.",
+    "journal": "eBioMedicine",
+    "journal_slug": "ebiomedicine",
+    "date": "2026-11-09",
+    "year": 2026,
+    "authors": [
+      "Jiayu Liu",
+      "Wenxia Shao",
+      "Qing Ye"
+    ],
+    "url": "https://doi.org/10.1016/j.ebiom.2026.106540",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "artificial intelligence"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13770682"
+  },
+  {
     "doi": "10.1001/jamanetworkopen.2026.42797",
     "title": "Artificial Intelligence Use in Interventional Clinical Trials Registered on ClinicalTrials.gov",
     "journal": "JAMA Network Open",
@@ -6626,6 +6991,57 @@
     "source": "Crossref",
     "date_source": "published-online",
     "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/j.lanepe.2026.101912",
+    "title": "External validation of an artificial intelligence-based ECG algorithm for the early diagnosis of acute myocardial infarction: a prospective diagnostic cohort study.",
+    "journal": "The Lancet Regional Health – Europe",
+    "journal_slug": "lancet_regional_health_europe",
+    "date": "2026-11-07",
+    "year": 2026,
+    "authors": [
+      "Arnaud Champetier",
+      "Min Sung Lee",
+      "Pedro Lopez-Ayala",
+      "Yong-Yeon Jo",
+      "Jasper Boeddinghaus",
+      "Luca Koechlin",
+      "Paolo Bima",
+      "Luca Crisanti",
+      "Tobias Zimmermann",
+      "Kyuseok Kim",
+      "Kyung Su Kim",
+      "Sunyoung Yoon",
+      "Emel Kaplan",
+      "Danielle M Gualandro",
+      "Lourdes Herraiz Recuenco",
+      "Gabrielle Huré",
+      "Tzu-Ying Tsao",
+      "Marco Nani",
+      "Hak Seung Lee",
+      "Joon-Myoung Kwon",
+      "Michael Christ",
+      "Niclas Geldermann",
+      "Òscar Miró",
+      "Ksenija Slankamenac",
+      "Roland Bingisser",
+      "Christian Nickel",
+      "Philippe Cattin",
+      "Felix Mahfoud",
+      "Ivo Strebel",
+      "Christian Mueller",
+      "APACE and APACE-Light investigators"
+    ],
+    "url": "https://doi.org/10.1016/j.lanepe.2026.101912",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "artificial intelligence",
+      "AI"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13769588"
   },
   {
     "doi": "10.2196/99489",
@@ -6826,6 +7242,70 @@
     "source": "Crossref + Europe PMC",
     "date_source": "published-online",
     "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/j.lanepe.2026.101905",
+    "title": "Opioid treatment patterns, trajectories, and deprescribing indicators among hospitalised adults in Switzerland, 2020-2024: a multicentre observational cohort study.",
+    "journal": "The Lancet Regional Health – Europe",
+    "journal_slug": "lancet_regional_health_europe",
+    "date": "2026-11-06",
+    "year": 2026,
+    "authors": [
+      "Marcel Rainer",
+      "Lucia Gasparovic",
+      "Roberta Noseda",
+      "Amos Colombo",
+      "Balthasar Hug",
+      "Alessandro Ceschi",
+      "Andrea Michelle Burden"
+    ],
+    "url": "https://doi.org/10.1016/j.lanepe.2026.101905",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "electronic health record"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13762951"
+  },
+  {
+    "doi": "10.1016/j.eclinm.2026.104327",
+    "title": "Effect of a mHealth intervention on detectable HIV-1 viral load: a remote randomised controlled trial.",
+    "journal": "eClinicalMedicine",
+    "journal_slug": "eclinicalmedicine",
+    "date": "2026-11-06",
+    "year": 2026,
+    "authors": [
+      "Adam W Carrico",
+      "Michaela E Larson",
+      "Leah Davis-Ewart",
+      "Delaram Ghanooni",
+      "Michael Miller-Perusse",
+      "Donovan Ackley",
+      "Lindsay Atkins",
+      "José E Diaz",
+      "Raymond Balise",
+      "Kathryn E McCollister",
+      "Erminia Fardone",
+      "Torsten B Neilands",
+      "Judith T Moskowitz",
+      "Rami Kantor",
+      "Soya S Sam",
+      "Matthew A Spinelli",
+      "Sabina Hirshfield",
+      "Keith J Horvath"
+    ],
+    "url": "https://doi.org/10.1016/j.eclinm.2026.104327",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "mhealth",
+      "mobile health"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13762458"
   },
   {
     "doi": "10.1001/jamanetworkopen.2026.42403",
@@ -7349,6 +7829,47 @@
     "source": "Europe PMC",
     "date_source": "firstPublicationDate",
     "fulltext_url": ""
+  },
+  {
+    "doi": "10.1016/j.lana.2026.101689",
+    "title": "Access to clinical cancer genomics and precision oncology-based care in North America.",
+    "journal": "The Lancet Regional Health – Americas",
+    "journal_slug": "lancet_regional_health_americas",
+    "date": "2026-11-05",
+    "year": 2026,
+    "authors": [
+      "Priya Kumar",
+      "Abdulazeez Salawu",
+      "Roberta Demichelis-Gómez",
+      "Aquino Williams",
+      "Alexandra R Harris",
+      "Brittany D Jenkins-Lord",
+      "Samyukta Mullangi",
+      "Renata A Bajaj",
+      "Opeyemi Bolajoko",
+      "Ingrid Jacobson",
+      "Catalina Lopez-Correa",
+      "Aparna Parikh",
+      "Sewit Teckie",
+      "Jennifer Wu",
+      "Folakemi Odedina",
+      "Melissa B Davis",
+      "Wade Swenson",
+      "Jean-Marc Bourque",
+      "Carmen Aláez Versón",
+      "Lillian L Siu",
+      "Debyani Chakravarty"
+    ],
+    "url": "https://doi.org/10.1016/j.lana.2026.101689",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "artificial intelligence",
+      "AI"
+    ],
+    "kind": "期刊条目",
+    "source": "Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": "https://europepmc.org/articles/PMC13760484"
   },
   {
     "doi": "10.1001/jamanetworkopen.2026.41071",

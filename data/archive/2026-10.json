@@ -1,0 +1,40 @@
+[
+  {
+    "doi": "10.1016/j.langlo.2026.104062",
+    "title": "Artificial intelligence-supported diabetic retinopathy screening in Tanzania: a randomised controlled trial",
+    "journal": "The Lancet Global Health",
+    "journal_slug": "lancet_global_health",
+    "date": "2026-10-12",
+    "year": 2026,
+    "authors": [
+      "Charles R Cleland",
+      "Covadonga Bascaran",
+      "William U Makupa",
+      "Bernadetha Shilio",
+      "Justus Rwiza",
+      "Lusekelo Nyale",
+      "Edith Macha",
+      "Fatima Mumba",
+      "Franki Sandi",
+      "Heiko Philippin",
+      "Ana P Marques",
+      "Louis Bolter",
+      "John Anderson",
+      "Catherine Egan",
+      "Adnan Tufail",
+      "Pearse A Keane",
+      "Alastair K Denniston",
+      "David Macleod",
+      "Matthew J Burton"
+    ],
+    "url": "https://doi.org/10.1016/j.langlo.2026.104062",
+    "scope": "related_filtered",
+    "matched_terms": [
+      "artificial intelligence"
+    ],
+    "kind": "期刊条目",
+    "source": "Crossref + Europe PMC",
+    "date_source": "firstPublicationDate",
+    "fulltext_url": ""
+  }
+]

@@ -12,6 +12,42 @@ const search = librarySearch.create(
 );
 const matches = (query, paper) => search.score(paper, search.parse(query)) >= 0;
 
+const family = {id:"lancet", label:"柳叶刀系列",
+  journals:["The Lancet", "eBioMedicine", "The Lancet Digital Health"]};
+const directory = librarySearch.create([], {
+  "The Lancet":["柳叶刀","柳叶刀杂志"], "eBioMedicine":["电子生物医学"],
+  "The Lancet Digital Health":["柳叶刀数字健康"], "MIS Quarterly":["MISQ"]
+}, [{id:"utd24", label:"UTD24", journals:["MIS Quarterly"]}, family]);
+
+test("Lancet directory searches return the entire watchlist in order, including empty journals", () => {
+  const entries = [
+    {name:"The Lancet Digital Health", groups:["lancet"], count:30},
+    {name:"eBioMedicine", groups:["lancet"], count:0},
+    {name:"MIS Quarterly", groups:["utd24"], count:20},
+    {name:"The Lancet", groups:["lancet"], count:2}
+  ];
+  const names = (query, group) => Array.from(directory.directoryRows(entries,query,group), row => row.name);
+  for (const q of ["柳叶刀","Lancet","LANCET","柳叶刀系列"]) assert.deepEqual(names(q),family.journals);
+  assert.deepEqual(names("","lancet"),family.journals);
+  for (const q of ["The Lancet","《柳叶刀》","柳叶刀杂志"]) assert.deepEqual(names(q),["The Lancet"]);
+  assert.deepEqual(names("柳叶刀数字健康"),["The Lancet Digital Health"]);
+  assert.deepEqual(names("柳叶刀","utd24"),[]);
+  assert.deepEqual(names("MISQ"),["MIS Quarterly"]);
+  assert.equal(names("")[0],"The Lancet Digital Health");
+});
+
+test("paper searches distinguish the Lancet family keyword from a specific journal", () => {
+  const match = (query, journal, title = "") => directory.score({journal,title},directory.parse(query)) >= 0;
+  for (const name of family.journals) assert.ok(match("柳叶刀系列",name));
+  assert.ok(match("柳叶刀系列 imaging","eBioMedicine","Medical imaging"));
+  assert.ok(!match("柳叶刀系列 imaging","eBioMedicine","Cancer screening"));
+  assert.ok(!match("柳叶刀系列","Other Journal","The Lancet 柳叶刀系列"));
+  assert.ok(match("柳叶刀","The Lancet"));
+  assert.ok(!match("柳叶刀","The Lancet Digital Health"));
+  assert.ok(!match("The Lancet","The Lancet Digital Health"));
+  assert.ok(match("柳叶刀数字健康","The Lancet Digital Health"));
+});
+
 test("Chinese words outside the synonym list can match the translated title or full abstract", () => {
   const paper = {title:"A field study", titleZh:"错峰挂号的田野研究", abstractZh:"受访者在等候区经历了反复折返。"};
   for (const query of ["错峰挂号", "反复折返", "错峰挂号 反复折返"]) assert.ok(matches(query,paper));

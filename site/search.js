@@ -10,7 +10,7 @@ const LibrarySearch = (() => {
   const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("zh-CN",{granularity:"word"}) : null;
   const acronyms = new Set("ai genai llm llms nlp ehr ehrs emr emrs rct rcts rag vr ar".split(" "));
 
-  function create(vocabulary, journalNames) {
+  function create(vocabulary, journalNames, groups = []) {
     const aliases = new Map();
     const beginnings = new Map();
     for (const entry of vocabulary) {
@@ -33,6 +33,28 @@ const LibrarySearch = (() => {
       namesByJournal.set(key, names);
       for (const alias of [name, ...names]) journalByAlias.set(aliasKey(alias), key);
     }
+    const groupNames = new Map(groups.map(g => [g.id,g.label]));
+    const lancet = groups.find(g => g.id === "lancet");
+    const lancetOrder = new Map(lancet?.journals.map((name,i) => [journalKey(name),i]));
+    const aliasesFor = name => namesByJournal.get(journalKey(name)) || [];
+    function directoryRows(entries, input, group = "") {
+      const query = aliasKey(input);
+      const family = lancet && !input.trim().startsWith("《") &&
+        ["柳叶刀", "lancet", lancet.label].includes(query);
+      const exact = journalByAlias.get(query);
+      const terms = clean(input).split(" ").filter(Boolean);
+      const rows = [...entries].filter(row => {
+        if (group && !row.groups.includes(group)) return false;
+        if (family) return row.groups.includes(lancet.id);
+        if (exact) return journalKey(row.name) === exact;
+        const text = clean([row.name,...aliasesFor(row.name),...row.groups.map(id => groupNames.get(id))].join(" "));
+        return terms.every(word => text.includes(word));
+      });
+      if (family || group === lancet?.id) {
+        return rows.sort((a,b) => lancetOrder.get(journalKey(a.name)) - lancetOrder.get(journalKey(b.name)));
+      }
+      return rows.sort((a,b) => b.count-a.count || a.name.localeCompare(b.name,"en"));
+    }
 
     function parse(input) {
       const text = clean(input);
@@ -50,6 +72,10 @@ const LibrarySearch = (() => {
         return [{label:input.trim(), journal:title, textAlias:!explicitJournal && han.test(text) ? text : ""}];
       }
       for (const word of text.split(" ")) {
+        if (word === lancet?.label) {
+          terms.push({label:word, family:lancetOrder});
+          continue;
+        }
         if (journalByAlias.has(word) && !aliases.has(word) && (han.test(word) || word.length <= 4)) {
           terms.push({label:word, journal:journalByAlias.get(word), textAlias:han.test(word) ? word : ""});
           continue;
@@ -103,10 +129,12 @@ const LibrarySearch = (() => {
       let total = 0;
       for (const term of terms) {
         if (term.doi) return p.doi?.toLowerCase() === term.doi ? 100 : -1;
-        if (term.journal) {
-          if ([p.journal,p.annualJournal].some(j => j && journalKey(j) === term.journal)) {
+        if (term.journal || term.family) {
+          const matched = [p.journal,p.annualJournal].find(j => j &&
+            (term.family ? term.family.has(journalKey(j)) : journalKey(j) === term.journal));
+          if (matched) {
             total += 14;
-            if (hits) hits.push("期刊 · "+(p.annualJournal || p.journal));
+            if (hits) hits.push("期刊 · "+matched);
           } else {
             const field = term.textAlias && fieldsFor(p).find(f =>
               (f.name === "中文题名" || f.name === "中文摘要") && f.text.includes(term.textAlias));
@@ -139,7 +167,7 @@ const LibrarySearch = (() => {
       }
       return total;
     }
-    return {parse, score, journalNames:name => namesByJournal.get(journalKey(name)) || [],
+    return {parse, score, groupNames, directoryRows, journalNames:aliasesFor,
       exactJournal:input => journalByAlias.get(aliasKey(input))};
   }
   return {create,clean,journalKey};

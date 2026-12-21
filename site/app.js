@@ -37,8 +37,7 @@
   const start = past.toISOString().slice(0, 10);
   const blank = {q:"", period:"", month:"", journal:"", topic:"", access:"", sort:"recommended", page:1, group:""};
   let state = {...blank, view:"search"};
-  const clean = LibrarySearch.clean;
-  const search = LibrarySearch.create(db.searchTerms, db.journalAliases);
+  const search = LibrarySearch.create(db.searchTerms, db.journalAliases, db.groups);
   const journalKeys = new Map();
   function journalKey(name) {
     if (!journalKeys.has(name)) journalKeys.set(name,LibrarySearch.journalKey(name));
@@ -67,7 +66,7 @@
   let sortRows = LibraryRanking.create(db.papers, db.coldOrderIds);
   let loadingFull = false;
   let waitingForFull = false;
-  const groupNames = new Map(db.groups.map(g => [g.id,g.label]));
+  const {groupNames} = search;
   const hasText = p => Boolean(p.fulltext || p.pdf);
   const doiURL = p => p.url || "https://doi.org/"+p.doi.split("/").map(encodeURIComponent).join("/");
   const originalLabel = p => p.doi ? "DOI 原文页" : "期刊原文页";
@@ -549,6 +548,16 @@
       }
       journalCountsReady = true;
     }
+    const coverage = $("annual-coverage");
+    if (state.group === "lancet") {
+      coverage.textContent = "《柳叶刀·数字健康》全刊跟踪，其他期刊收录 AI 与数字健康相关文献。";
+      const all = node("a", "", "查看全系列文献");
+      all.href = "#q=" + encodeURIComponent(groupNames.get("lancet"));
+      coverage.append(" ", all);
+    } else {
+      coverage.textContent = (annual ? "年度目录覆盖 "+annual.start+" 至 "+annual.end+"。" : "") +
+        (!state.group && groupNames.has("lancet") ? "柳叶刀系列每周更新。输入 The Lancet 可单查主刊。" : "");
+    }
     const groupBar = $("journal-groups");
     groupBar.replaceChildren();
     for (const [key,name] of [["","全部"],...groupNames]) {
@@ -556,12 +565,7 @@
       btn.setAttribute("aria-pressed",String(state.group===key));
       groupBar.append(btn);
     }
-    const terms = clean(state.q).split(" ").filter(Boolean);
-    const exact = search.exactJournal(state.q);
-    const rows = [...journalLookup.values()].filter(x=>{
-      const text = clean([x.name,...search.journalNames(x.name),...x.groups.map(g=>groupNames.get(g))].join(" "));
-      return (!state.group || x.groups.includes(state.group)) && (exact ? journalKey(x.name)===exact : terms.every(w=>text.includes(w)));
-    }).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,"en"));
+    const rows = search.directoryRows(journalLookup.values(), state.q, state.group);
     $("journal-count").textContent=rows.length+" 本期刊";
     const list=$("journal-list");
     list.replaceChildren();
@@ -584,7 +588,7 @@
       entry.append(info,actions);
       list.append(entry);
     }
-    if (!rows.length) empty(list,"没有找到这本期刊","可以试试中英文刊名或缩写，或查看导师提供的全部分组。","显示全部期刊",()=>go({view:"journals"},true));
+    if (!rows.length) empty(list,"没有找到这本期刊","试试中英文刊名或缩写，或清除分组筛选。","显示全部期刊",()=>go({view:"journals"},true));
   }
   function weeklyFeature(digest) {
     const {feature, papers, news} = digest;
@@ -817,10 +821,7 @@
     if (event.relatedTarget && !$("filter-panel").contains(event.relatedTarget)) closeFilters();
   });
   $("catalog-date").textContent = "目录更新于 " + db.asOf;
-  if (annual) {
-    $("annual-methods").href += "/" + encodeURIComponent(annual.end);
-    $("annual-coverage").textContent = "年度目录覆盖 "+annual.start+" 至 "+annual.end+"。期刊沿用导师分组，同一本期刊可属于多个分组。";
-  }
+  if (annual) $("annual-methods").href += "/" + encodeURIComponent(annual.end);
   $("results-title").tabIndex=-1;
   document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();$("main").focus();});
   const sync = () => {stateFromURL();render();};

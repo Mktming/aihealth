@@ -246,6 +246,18 @@ def add_citation_counts(data, papers):
         papers[doi]['citationCheckedAt'] = date.fromisoformat(item['checked']).isoformat()
 
 
+def journal_groups(config):
+    groups = read(config / 'advisor-journals.json')
+    # Keep the weekly watchlist separate from the advisor's annual snapshot.
+    watchlist = config / 'journals.json'
+    if watchlist.exists():
+        family = [j for j in read(watchlist) if j.get('family') == 'lancet']
+        if family:
+            family.sort(key=lambda j: (j['slug'] != 'lancet', j['title'].casefold()))
+            groups.append({'id': 'lancet', 'label': '柳叶刀系列', 'journals': [j['title'] for j in family]})
+    return groups
+
+
 def catalog(root):
     data = root / 'data'
     current = read(data / 'current.json')
@@ -271,7 +283,7 @@ def catalog(root):
         'weeklyIds': list(dict.fromkeys(papers[doi_key(row)]['id'] for row in current['papers'])),
         'weeklyObservation': latest_reviewed_observation(root, current, papers),
         'papers': list(papers.values()),
-        'groups': read(root / 'config/advisor-journals.json'),
+        'groups': journal_groups(root / 'config'),
         'searchTerms': read(root / 'config/search-terms.json'),
         'journalAliases': read(root / 'config/journal-search-aliases.json'),
         'topics': list(dict.fromkeys(p['topic'] for p in papers.values() if p.get('topic'))),

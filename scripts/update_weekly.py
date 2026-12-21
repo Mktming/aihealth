@@ -3,7 +3,8 @@
 
 Each run requests electronic and print ISSNs, checks the online and publication
 date indexes, and deduplicates by DOI. Abstracts inform filtering but are never
-published. The 15 medical/science titles also use Europe PMC MED first publication dates. A failed or incomplete query aborts before any catalog is written.
+published. Medical/science titles also use Europe PMC MED first publication dates.
+A failed or incomplete query aborts before any catalog is written.
 """
 import argparse
 import datetime as dt
@@ -54,6 +55,15 @@ def publication_date(item):
     return None, None
 
 
+def issue_month(item):
+    # Some Lancet journals deposit only a print month, even for online articles.
+    for key in ("published-print", "published", "issued"):
+        parts = (item.get(key) or {}).get("date-parts") or []
+        if parts and len(parts[0]) == 2:
+            return dt.date(*parts[0], 1).isoformat()[:7]
+    return None
+
+
 def article_kind(item, title):
     low = title.lower()
     update = {str(x.get("type", "")).lower() for x in item.get("update-to", [])}
@@ -81,9 +91,14 @@ def normalize(item, journal, earliest, until):
         return None, "missing_identity"
     date, basis = publication_date(item)
     if date is None:
-        return None, "imprecise_date"
-    if not earliest <= date <= until:
+        month = issue_month(item) if journal.get("family") == "lancet" else None
+        if not month or not earliest.isoformat()[:7] <= month <= until.isoformat()[:7]:
+            return None, "imprecise_date"
+        stamp, basis = month, "issue-month"
+    elif not earliest <= date <= until:
         return None, "outside_by_preferred_date"
+    else:
+        stamp = date.isoformat()
     title = plain(titles[0])
     matches, relevant = topic_terms(title,item.get("abstract"))
     if journal["mode"] != "core_full" and not relevant:
@@ -93,10 +108,11 @@ def normalize(item, journal, earliest, until):
         name = author.get("name") or " ".join(filter(None,[author.get("given"),author.get("family")]))
         if name:
             authors.append(plain(name))
+    reason = "retained" if date else "issue_month"
     return dict(doi=doi, title=title, journal=journal["title"], journal_slug=journal["slug"],
-                date=date.isoformat(), year=date.year, authors=authors,
+                date=stamp, year=int(stamp[:4]), authors=authors,
                 url="https://doi.org/" + quote(doi,safe="/():;.-_"), scope=journal["mode"],
-                matched_terms=matches, kind=article_kind(item,title), source="Crossref", date_source=basis), "retained"
+                matched_terms=matches, kind=article_kind(item,title), source="Crossref", date_source=basis), reason
 
 
 def fetch(url):
@@ -290,6 +306,11 @@ def write_json(path, value):
     pending.replace(path)
 
 
+def source_description(coverage):
+    medical = sum("europe_pmc_records" in journal for journal in coverage)
+    return f"Crossref ({len(coverage)} journals) + Europe PMC ({medical} medical/science/technical journals)"
+
+
 def run(root, as_of, request=fetch):
     start = as_of - 6 * DAY
     normal_earliest = as_of - 27 * DAY
@@ -315,16 +336,25 @@ def run(root, as_of, request=fetch):
                 raw[item["DOI"].strip().lower()] = item
             if request is fetch:
                 time.sleep(1)
-        counts = {}
+        counts, monthly = {}, {}
         for item in raw.values():
             paper, reason = normalize(item,journal,earliest,as_of)
             counts[reason] = counts.get(reason,0)+1
-            if paper:
+            if reason == "issue_month":
+                monthly[paper["doi"]] = paper
+            elif paper:
                 doi = paper["doi"]
                 if doi in fresh and paper["journal_slug"]!=fresh[doi]["journal_slug"]:
                     raise ValueError("same DOI matched two different journals: "+doi)
                 fresh[doi] = paper
         extra = supplement(journal,earliest,as_of,request,fresh) if journal["slug"] not in MANAGEMENT else {}
+        # Keep month-only metadata searchable but never infer a publication day
+        # or put it in a weekly report. A precise date always takes precedence.
+        if monthly:
+            archive_only = monthly.keys() - fresh.keys()
+            for doi in archive_only:
+                archive.setdefault(doi, {**monthly[doi], "fulltext_url": ""})
+            extra["archive_only"] = sum(archive[d]["date_source"] == "issue-month" for d in archive_only)
         coverage.append(dict(journal_slug=journal["slug"], journal=journal["title"],
                              source_records=len(raw)+extra.get("europe_pmc_additions",0), crossref_records=len(raw),
                              retained=counts.get("retained",0)+extra.get("europe_pmc_additions",0), screening=counts, **extra))
@@ -337,11 +367,12 @@ def run(root, as_of, request=fetch):
     prior_backfill = {p["doi"] for p in old_snapshot.get("backfill", [])}
     candidates = ({doi for doi in fresh if doi not in old_ids} | prior_backfill) if previous and (previous["as_of"]!=as_of.isoformat() or len(list((data/"weeks").glob("*.json"))) > 1) else set()
     report = dict(as_of=as_of.isoformat(), window_start=start.isoformat(), window_end=as_of.isoformat(),
-                  lookback_days=(as_of-earliest).days+1, source="Crossref (21 journals) + Europe PMC (15 medical/science/technical journals)",coverage=coverage,
+                  lookback_days=(as_of-earliest).days+1, source=source_description(coverage),coverage=coverage,
                   papers=sorted_papers(p for p in fresh.values() if p["date"] >= start.isoformat()),
                   backfill=sorted_papers(archive[d] for d in candidates
                                          if d in archive and archive[d]["date"] < start.isoformat()))
-    groups = {}
+    # A first publication date may move the last entry out of its issue month.
+    groups = {path.stem: [] for path in (data/"archive").glob("????-??.json")}
     for p in archive.values():
         groups.setdefault(p["date"][:7],[]).append(p)
     # Up to this line all queries and transformations have completed without disk mutation.
